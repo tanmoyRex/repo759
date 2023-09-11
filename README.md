@@ -1,6 +1,8 @@
 # repo759
 
+# Intro
 
+This repo is the project for ME 759 Homeworks and Projects
 
 ## Getting started
 
