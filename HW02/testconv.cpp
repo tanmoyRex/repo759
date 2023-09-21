@@ -1,3 +1,41 @@
+/*#include <iostream>
+#include <cstddef>
+#include "convolution.h"
+
+int main() {
+    const std::size_t n = 4;
+    const std::size_t m = 3;
+
+    float f[n][n] = {
+        {1, 3, 4, 8},
+        {6, 5, 2, 4},
+        {3, 4, 6, 8},
+        {1, 4, 5, 2}
+    };
+
+    float omega[m][m] = {
+        {0, 0, 1},
+        {0, 1, 0},
+        {1, 0, 0}
+    };
+
+    float g[n][n];
+
+    convolve(&f[0][0], &g[0][0], n, &omega[0][0], m);
+
+    // Print the result
+    for (std::size_t i = 0; i < n; i++) {
+        for (std::size_t j = 0; j < n; j++) {
+            std::cout << g[i][j] << " ";
+        }
+        std::cout << std::endl;
+    }
+
+    return 0;
+}*/
+
+
+
 #include <iostream>
 #include "convolution.h"
 
