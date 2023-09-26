@@ -1,9 +1,12 @@
 #!/bin/bash
 #SBATCH --job-name=task1_cuda
-#SBATCH --nodes=1
-#SBATCH --ntasks-per-node=1
+#SBATCH --partition=instruction
+#SBATCH --ntasks=1 --cpus-per-task=2
+
 #SBATCH --gres=gpu:1
-#SBATCH --cpus-per-task=4
+
+#SBATCH --output=task1_cuda.out
+#SBATCH --error=task1_cuda.err
 #SBATCH --time=00:10:00
 
 # Load the CUDA module (modify this according to your system)

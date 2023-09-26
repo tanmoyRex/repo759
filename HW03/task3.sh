@@ -2,10 +2,9 @@
 #SBATCH --job-name=task3
 #SBATCH --output=task3_output.txt
 #SBATCH --error=task3_error.txt
-#SBATCH --nodes=1
-#SBATCH --ntasks-per-node=1
-#SBATCH --cpus-per-task=1
-#SBATCH --time=24:00:00
+#SBATCH --partition=instruction
+#SBATCH --ntasks=1 --cpus-per-task=2
+#SBATCH --time=14:00:00
 #SBATCH --gres=gpu:1
 
 # Load the CUDA module

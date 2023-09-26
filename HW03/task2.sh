@@ -2,8 +2,8 @@
 #SBATCH --job-name=task2_cuda
 #SBATCH --output=task2_output.txt
 #SBATCH --error=task2_error.txt
-#SBATCH --nodes=1
-#SBATCH --tasks-per-node=1
+#SBATCH --partition=instruction
+#SBATCH --ntasks=1 --cpus-per-task=2
 #SBATCH --gres=gpu:1
 #SBATCH --time=00:10:00
 
