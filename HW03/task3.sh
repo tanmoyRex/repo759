@@ -4,7 +4,7 @@
 #SBATCH --error=task3_error.txt
 #SBATCH --partition=instruction
 #SBATCH --ntasks=1 --cpus-per-task=2
-#SBATCH --time=14:00:00
+#SBATCH --time=00:58:59
 #SBATCH --gres=gpu:1
 
 # Load the CUDA module
