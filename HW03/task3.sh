@@ -8,7 +8,8 @@
 #SBATCH --gres=gpu:1
 
 # Load the CUDA module
-module load cuda
+#module load cuda
+module load nvidia/cuda/11.8.0
 
 # Compile the CUDA program
 nvcc task3.cu vscale.cu -Xcompiler -O3 -Xcompiler -Wall -Xptxas -O3 -std=c++17 -o task3

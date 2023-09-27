@@ -10,9 +10,9 @@ __global__ void computeKernel(int* dA, int a) {
 }
 
 int main() {
-    const int arraySize = 16;
-    const int blockSize = 8;
-    const int numBlocks = 2;
+    const int arraySize = 16; // int Array Size
+    const int blockSize = 8; //Thereads
+    const int numBlocks = 2; //Blocks
     int a;
 
     // Allocate host and device memory
