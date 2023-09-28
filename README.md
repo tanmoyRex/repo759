@@ -37,6 +37,9 @@ Euler Commands and notations
 
 >> scp username@euler.wacc.wisc.edu:~/path/to/src path/to/dest
 
+### Git Clone to Euler
+>> git clone https://git.doit.wisc.edu/MHASSAN22/repo759.git
+
 
 
 ## License

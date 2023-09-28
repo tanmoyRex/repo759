@@ -51,7 +51,7 @@ int main() {
     }
 
     // Print the results
-    std::cout << "Resulting array values: ";
+    //std::cout << " ";
     for (int i = 0; i < arraySize; i++) {
         std::cout << hA[i] << " ";
     }
