@@ -71,7 +71,7 @@ int main(int argc, char** argv) {
 
     // Print the execution time in milliseconds
 //    std::cout << "Time taken to execute vscale kernel: " << elapsedTime << " ms" << std::endl;
-    std::cout << elapsedTime << " ms" << std::endl;
+    std::cout << elapsedTime << std::endl;
 
     // Print the first and last elements of the resulting array
     std::cout << h_b[0] << std::endl;
