@@ -33,9 +33,11 @@ Euler Commands and notations
 
 >> scp /path/to/src username@euler.wacc.wisc.edu:~/path/to/dest
 
-### Tranfer form Euler:
+### Tranfer form Euler [ in the host computer, not remote ]:
 
->> scp username@euler.wacc.wisc.edu:~/path/to/src path/to/dest
+>> scp mhassan22@euler.wacc.wisc.edu:~/path/to/src path/to/dest
+
+>>  scp mhassan22@euler.wacc.wisc.edu:~/repo759/HW03/output_512_threads.txt C:\Users\tanmo\Downloads
 
 ### Git Clone to Euler
 >> git clone https://git.doit.wisc.edu/MHASSAN22/repo759.git
