@@ -70,11 +70,14 @@ int main(int argc, char** argv) {
     cudaMemcpy(h_b, d_b, n * sizeof(float), cudaMemcpyDeviceToHost);
 
     // Print the execution time in milliseconds
-    std::cout << "Time taken to execute vscale kernel: " << elapsedTime << " ms" << std::endl;
+//    std::cout << "Time taken to execute vscale kernel: " << elapsedTime << " ms" << std::endl;
+    std::cout << elapsedTime << " ms" << std::endl;
 
     // Print the first and last elements of the resulting array
-    std::cout << "First element of the resulting array: " << h_b[0] << std::endl;
-    std::cout << "Last element of the resulting array: " << h_b[n - 1] << std::endl;
+    std::cout << h_b[0] << std::endl;
+    std::cout << h_b[n - 1] << std::endl;
+    // std::cout << "First element of the resulting array: " << h_b[0] << std::endl;
+    // std::cout << "Last element of the resulting array: " << h_b[n - 1] << std::endl;
 
     // Free device and host memory
     cudaFree(d_a);
