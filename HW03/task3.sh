@@ -13,6 +13,7 @@ module load nvidia/cuda/11.8.0
 
 # Compile the CUDA program
 nvcc task3.cu vscale.cu -Xcompiler -O3 -Xcompiler -Wall -Xptxas -O3 -std=c++17 -o task3
+nvcc task3_16_threads.cu vscale.cu -Xcompiler -O3 -Xcompiler -Wall -Xptxas -O3 -std=c++17 -o task3_16_threads
 
 # Define the range of n values (2^10 to 2^29)
 for exp in {10..29}; do
