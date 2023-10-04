@@ -1,0 +1,31 @@
+#!/bin/bash
+#SBATCH --job-name=task1_job
+#SBATCH --output=task1_output_%j.txt
+#SBATCH --partition=your_partition_name
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=1
+#SBATCH --gres=gpu:1
+#SBATCH --time=00:30:00
+
+# Load CUDA module
+module load cuda
+
+# Define the range of n values
+start_n=5
+end_n=14
+
+# Define the threads_per_block value
+threads_per_block_1=1024
+threads_per_block_2=512
+
+# Loop over n values
+for ((n=start_n; n<=end_n; n++))
+do
+    echo "Running task1 for n = 2^$n with threads_per_block = $threads_per_block_1"
+    ./task1 $((2**n)) $threads_per_block_1 >> task1_output_${n}_${threads_per_block_1}.txt
+
+    echo "Running task1 for n = 2^$n with threads_per_block = $threads_per_block_2"
+    ./task1 $((2**n)) $threads_per_block_2 >> task1_output_${n}_${threads_per_block_2}.txt
+done
+
+echo "All tasks completed."
