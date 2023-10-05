@@ -20,11 +20,11 @@ for exp in {10..29}; do
 
     # Run task2 for threads_per_block = 1024
     threads_per_block=1024
-    ./task2 $n $R $threads_per_block >> output_1024.txt
+    ./task2 $n $R $threads_per_block >> task2_output_${threads_per_block}.txt
 
     # Run task2 for double the number of threads_per_block
     threads_per_block=$((2 * 1024))
-    ./task2 $n $R $threads_per_block >> output_2048.txt
+    ./task2 $n $R $threads_per_block >> task2_output_${threads_per_block}.txt
 done
 
 # Unload the CUDA module (if necessary)
