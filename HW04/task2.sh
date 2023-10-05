@@ -10,6 +10,9 @@
 # Load the CUDA module
 module load nvidia/cuda/11.8.0
 
+# Compile the CUDA program
+nvcc task2.cu stencil.cu -Xcompiler -O3 -Xcompiler -Wall -Xptxas -O3 -std c++17 -o task2
+
 # Define the range of n values (2^10 to 2^29)
 for exp in {10..29}; do
     n=$((2 ** exp))
@@ -17,11 +20,11 @@ for exp in {10..29}; do
 
     # Run task2 for threads_per_block = 1024
     threads_per_block=1024
-    ./task2 $n $R $threads_per_block >> output_${n}_1024.txt
+    ./task2 $n $R $threads_per_block >> output_1024.txt
 
     # Run task2 for double the number of threads_per_block
     threads_per_block=$((2 * 1024))
-    ./task2 $n $R $threads_per_block >> output_${n}_2048.txt
+    ./task2 $n $R $threads_per_block >> output_2048.txt
 done
 
 # Unload the CUDA module (if necessary)
