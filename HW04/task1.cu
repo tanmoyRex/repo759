@@ -62,7 +62,7 @@ int main(int argc, char* argv[]) {
     // Calculate and print the execution time in milliseconds
     float milliseconds = 0.0f;
     cudaEventElapsedTime(&milliseconds, start, stop);
-    std::cout << milliseconds << " ms" << std::endl;
+    std::cout << milliseconds << std::endl;
 
     // Free allocated memory
     delete[] h_A;
