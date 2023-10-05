@@ -1,14 +1,14 @@
-#!/bin/bash
+#!/usr/bin/env zsh
 #SBATCH --job-name=task2_job
 #SBATCH --output=task2_output.log
-#SBATCH --partition=your_partition_name
-#SBATCH --nodes=1
-#SBATCH --ntasks-per-node=1
+#SBATCH --error=task2_error.txt
+#SBATCH --partition=instruction
+#SBATCH --ntasks=1 --cpus-per-task=2
 #SBATCH --gres=gpu:1
-#SBATCH --time=your_time_limit
+#SBATCH --time=00:40:00
 
 # Load the CUDA module
-module load cuda
+module load nvidia/cuda/11.8.0
 
 # Define the range of n values (2^10 to 2^29)
 for exp in {10..29}; do

@@ -1,14 +1,14 @@
-#!/bin/bash
+#!/usr/bin/env zsh
 #SBATCH --job-name=task1_job
 #SBATCH --output=task1_output_%j.txt
-#SBATCH --partition=your_partition_name
-#SBATCH --nodes=1
-#SBATCH --ntasks-per-node=1
+#SBATCH --error=task1_error.txt
+#SBATCH --partition=instruction
+#SBATCH --ntasks=1 --cpus-per-task=2
 #SBATCH --gres=gpu:1
 #SBATCH --time=00:30:00
 
 # Load CUDA module
-module load cuda
+module load nvidia/cuda/11.8.0
 
 # Define the range of n values
 start_n=5
