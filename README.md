@@ -24,7 +24,7 @@ Euler Commands and notations
 >> squeue 
 
 ### Fecth Specific Job status
->> sacct -j 394121
+>> sacct -j 420310
 
 ### Cancel Jobs: scancel <job_id> command cancels job
 >> scancel 406049
