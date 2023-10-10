@@ -19,12 +19,12 @@ for i in range(len(n)):
 ## Plot
 fig = plt.figure()
 plt.plot(n,sumArrTime1,"-ob",label = "1024 Threads per Block")
-plt.plot(n,sumArrTime2,"-or",label = "512 Threads per Block")
+plt.plot(n,sumArrTime2,"-or",label = "2048 Threads per Block")
 plt.xscale("log", base=2) 
 
 plt.xlabel("n")
-plt.ylabel("t")
+plt.ylabel("t (ms)")
 plt.title(r"1024 vs 2048 $\frac{Threads}{Block}$ for R = 128")
 plt.legend(loc ="upper left")
-plt.show()
-#plt.savefig('task2.pdf', dpi=2400)
+#plt.show()
+plt.savefig('task2.pdf', dpi=2400)
