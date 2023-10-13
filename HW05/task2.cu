@@ -1,8 +1,8 @@
 // task2.cu
-#include "reduce.cuh"
 #include <iostream>
 #include <cstdlib>
 #include <ctime>
+#include "reduce.cuh"
 
 int main(int argc, char* argv[]) {
     if (argc != 3) {
@@ -10,32 +10,32 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    // Parse command-line arguments
+    // Parse command line arguments
     unsigned int N = std::atoi(argv[1]);
-    unsigned int threads_per_block = std::atoi(argv[2]);
+    unsigned int threads_per_block = std::atoi(argv[2);
 
-    // Check for valid input values
-    if (N <= 0 || threads_per_block <= 0) {
-        std::cerr << "Invalid input values. N and threads_per_block must be positive integers." << std::endl;
-        return 1;
+    // Initialize random seed
+    std::srand(static_cast<unsigned int>(std::time(nullptr));
+
+    // Create and fill an array with random numbers on the host
+    float* host_data = new float[N];
+    for (unsigned int i = 0; i < N; i++) {
+        host_data[i] = static_cast<float>(rand()) / static_cast<float>(RAND_MAX) * 2.0f - 1.0f;
     }
-
-    // Allocate and initialize the host array with random numbers
-    float* host_array = new float[N];
-    std::srand(static_cast<unsigned int>(std::time(nullptr)));
-    for (unsigned int i = 0; i < N; ++i) {
-        host_array[i] = static_cast<float>(rand()) / static_cast<float>(RAND_MAX) * 2.0f - 1.0f;
-    }
-
-    // Allocate device memory for the input and output arrays
-    float *d_input, *d_output;
-    cudaMalloc((void**)&d_input, sizeof(float) * N);
-    cudaMalloc((void**)&d_output, sizeof(float));
 
     // Copy the host array to the device
-    cudaMemcpy(d_input, host_array, sizeof(float) * N, cudaMemcpyHostToDevice);
+    float *d_input, *d_output;
+    cudaMalloc((void**)&d_input, N * sizeof(float));
+    cudaMemcpy(d_input, host_data, N * sizeof(float), cudaMemcpyHostToDevice);
 
-    // Call the reduce function and measure time
+    // Determine the number of blocks needed for the first call to reduce_kernel
+    unsigned int num_blocks = (N + threads_per_block - 1) / threads_per_block;
+    unsigned int num_blocks_orig = num_blocks;
+
+    // Create the output array on the device
+    cudaMalloc((void**)&d_output, num_blocks_orig * sizeof(float));
+
+    // Call the reduce function
     cudaEvent_t start, stop;
     cudaEventCreate(&start);
     cudaEventCreate(&stop);
@@ -44,22 +44,22 @@ int main(int argc, char* argv[]) {
     reduce(&d_input, &d_output, N, threads_per_block);
     cudaEventRecord(stop);
 
-    cudaEventSynchronize(stop);
-    float milliseconds = 0;
-    cudaEventElapsedTime(&milliseconds, start, stop);
-
-    // Copy the result back to the host
-    float result = 0;
+    // Copy the result from the device
+    float result;
     cudaMemcpy(&result, d_output, sizeof(float), cudaMemcpyDeviceToHost);
 
-    // Print the result and time taken
-    std::cout << std::endl;
-    std::cout << std::endl;
+    // Calculate the time taken
+    float milliseconds = 0;
+    cudaEventElapsedTime(&milliseconds, start, stop);
 
     // Clean up
     cudaFree(d_input);
     cudaFree(d_output);
-    delete[] host_array;
+    delete[] host_data;
+
+    // Print the result and time taken
+    std::cout << result << std::endl;
+    std::cout << milliseconds << std::endl;
 
     return 0;
 }

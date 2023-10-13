@@ -3,8 +3,8 @@
 #include <stdio.h>
 
 // Define the TILE_DIM (tile size) for shared memory and BLOCK_SIZE (block size) for threads per block.
-#define TILE_DIM 16
-#define BLOCK_SIZE 16
+#define TILE_DIM 32
+#define BLOCK_SIZE 32
 
 // Device function to perform matrix multiplication for the given data type.
 template <typename T>
