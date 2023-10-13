@@ -4,7 +4,19 @@
 
 #include "matmul.cuh"
 
-void fillMatrix(void *matrix, void n) {
+void fillMatrixi(int *matrix, int n) {
+    for (int i = 0; i < n * n; ++i) {
+        matrix[i] = rand() % 10;
+    }
+}
+
+void fillMatrixf(float *matrix, int n) {
+    for (int i = 0; i < n * n; ++i) {
+        matrix[i] = rand() % 10;
+    }
+}
+
+void fillMatrixd(double *matrix, int n) {
     for (int i = 0; i < n * n; ++i) {
         matrix[i] = rand() % 10;
     }
@@ -25,8 +37,8 @@ int main(int argc, char **argv) {
     cudaMallocManaged(&iB, n * n * sizeof(int));
     cudaMallocManaged(&iC, n * n * sizeof(int));
 
-    fillMatrix(iA, n);
-    fillMatrix(iB, n);
+    fillMatrixi(iA, n);
+    fillMatrixi(iB, n);
 
     cudaEvent_t istart, istop;
     cudaEventCreate(&istart);
@@ -54,8 +66,8 @@ int main(int argc, char **argv) {
     cudaMallocManaged(&fB, n * n * sizeof(float));
     cudaMallocManaged(&fC, n * n * sizeof(float));
 
-    fillMatrix(fA, n);
-    fillMatrix(fB, n);
+    fillMatrixf(fA, n);
+    fillMatrixf(fB, n);
 
     cudaEvent_t fstart, fstop;
     cudaEventCreate(&fstart);
@@ -83,8 +95,8 @@ int main(int argc, char **argv) {
     cudaMallocManaged(&dB, n * n * sizeof(double));
     cudaMallocManaged(&dC, n * n * sizeof(double));
 
-    fillMatrix(dA, n);
-    fillMatrix(dB, n);
+    fillMatrixd(dA, n);
+    fillMatrixd(dB, n);
 
     cudaEvent_t dstart, dstop;
     cudaEventCreate(&dstart);
@@ -95,7 +107,7 @@ int main(int argc, char **argv) {
     cudaEventRecord(dstop);
 
     cudaEventSynchronize(dstop);
-    float imilliseconds = 0;
+    float dmilliseconds = 0;
     cudaEventElapsedTime(&dmilliseconds, dstart, dstop);
 
     printf("First element of C: %f\n", dC[0]);
