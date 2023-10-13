@@ -4,7 +4,7 @@
 
 #include "matmul.cuh"
 
-void fillMatrix(int *matrix, int n) {
+void fillMatrix(void *matrix, void n) {
     for (int i = 0; i < n * n; ++i) {
         matrix[i] = rand() % 10;
     }
