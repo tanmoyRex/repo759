@@ -52,9 +52,9 @@ int main(int argc, char **argv) {
     float imilliseconds = 0;
     cudaEventElapsedTime(&imilliseconds, istart, istop);
 
-    printf("First element of C: %d\n", iC[0]);
-    printf("Last element of C: %d\n", iC[n * n - 1]);
-    printf("Time taken: %.2f ms\n", imilliseconds);
+    printf("%d\n", iC[0]);
+    printf("%d\n", iC[n * n - 1]);
+    printf("%f\n", imilliseconds);
 
     cudaFree(iA);
     cudaFree(iB);
@@ -81,9 +81,9 @@ int main(int argc, char **argv) {
     float fmilliseconds = 0;
     cudaEventElapsedTime(&fmilliseconds, fstart, fstop);
 
-    printf("First element of C: %f\n", fC[0]);
-    printf("Last element of C: %f\n", fC[n * n - 1]);
-    printf("Time taken: %.2f ms\n", fmilliseconds);
+    printf("%f\n", fC[0]);
+    printf("%f\n", fC[n * n - 1]);
+    printf("%f\n", fmilliseconds);
 
     cudaFree(fA);
     cudaFree(fB);
@@ -110,9 +110,9 @@ int main(int argc, char **argv) {
     float dmilliseconds = 0;
     cudaEventElapsedTime(&dmilliseconds, dstart, dstop);
 
-    printf("First element of C: %f\n", dC[0]);
-    printf("Last element of C: %f\n", dC[n * n - 1]);
-    printf("Time taken: %.2f ms\n", dmilliseconds);
+    printf("%f\n", dC[0]);
+    printf("%f\n", dC[n * n - 1]);
+    printf("%f\n", dmilliseconds);
 
     cudaFree(dA);
     cudaFree(dB);
