@@ -12,10 +12,10 @@ int main(int argc, char* argv[]) {
 
     // Parse command line arguments
     unsigned int N = std::atoi(argv[1]);
-    unsigned int threads_per_block = std::atoi(argv[2);
+    unsigned int threads_per_block = std::atoi(argv[2]);
 
     // Initialize random seed
-    std::srand(static_cast<unsigned int>(std::time(nullptr));
+    std::srand(static_cast<unsigned int>(std::time(nullptr)));
 
     // Create and fill an array with random numbers on the host
     float* host_data = new float[N];
