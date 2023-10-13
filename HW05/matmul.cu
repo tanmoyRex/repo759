@@ -61,28 +61,25 @@ __global__ void matmul_kernel(const T* A, const T* B, T* C, int n) {
     C[row * n + col] = Csub;
 }
 
-// Host function to invoke the kernel for matrix multiplication.
+// Template function for matrix multiplication
 template <typename T>
-__host__ void matmul(const T* A, const T* B, T* C, unsigned int n, unsigned int block_dim) {
-    dim3 dimGrid(n / block_dim, n / block_dim);
-    dim3 dimBlock(TILE_DIM, TILE_DIM);
-
-    matmul_kernel<<<dimGrid, dimBlock>>>(A, B, C, n);
-    cudaDeviceSynchronize();
+__host__ void matmul(const T *A, const T *B, T *C, unsigned int n, unsigned int block_dim) {
+    dim3 threads(block_dim, block_dim);
+    dim3 blocks(n / block_dim, n / block_dim);
+    matmul_kernel<<<blocks, threads>>>(A, B, C, n);
+    cudaDeviceSynchronize(); // For timing purposes
 }
 
-// Template specializations for different data types.
-template <>
-__host__ void matmul_1(const int* A, const int* B, int* C, unsigned int n, unsigned int block_dim) {
-    matmul(A, B, C, n, block_dim);
-}
-
-template <>
-__host__ void matmul_2(const float* A, const float* B, float* C, unsigned int n, unsigned int block_dim) {
-    matmul(A, B, C, n, block_dim);
-}
-
-template <>
-__host__ void matmul_3(const double* A, const double* B, double* C, unsigned int n, unsigned int block_dim) {
-    matmul(A, B, C, n, block_dim);
-}
+// Use template to formulate your answer
+__host__ void matmul_1(const int *A, const int *B, int *C, unsigned int n,
+                       unsigned int block_dim){
+                        matmul(A, B, C, n, block_dim);
+                       }
+__host__ void matmul_2(const float *A, const float *B, float *C, unsigned int n,
+                       unsigned int block_dim){
+                        matmul(A, B, C, n, block_dim);
+                       }
+__host__ void matmul_3(const double *A, const double *B, double *C,
+                       unsigned int n, unsigned int block_dim){
+                        matmul(A, B, C, n, block_dim);
+                       }

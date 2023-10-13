@@ -20,165 +20,165 @@ int main(int argc, char* argv[]) {
     // int
 
     // Create matrices A, B, and C
-    int* A = new int[n * n];
-    int* B = new int[n * n];
-    int* C = new int[n * n];
+    int* iA = new int[n * n];
+    int* iB = new int[n * n];
+    int* iC = new int[n * n];
 
     // Fill matrices A and B with random values (you can modify this as needed)
     srand(time(NULL));
     for (unsigned int i = 0; i < n * n; i++) {
-        A[i] = rand() % 100;
-        B[i] = rand() % 100;
+        iA[i] = rand() % 100;
+        iB[i] = rand() % 100;
     }
 
     // Copy matrices to the device
-    int* d_A, * d_B, * d_C;
-    cudaMalloc((void**)&d_A, sizeof(int) * n * n);
-    cudaMalloc((void**)&d_B, sizeof(int) * n * n);
-    cudaMalloc((void**)&d_C, sizeof(int) * n * n);
+    int* id_A, * id_B, * id_C;
+    cudaMalloc((void**)&id_A, sizeof(int) * n * n);
+    cudaMalloc((void**)&id_B, sizeof(int) * n * n);
+    cudaMalloc((void**)&id_C, sizeof(int) * n * n);
 
-    cudaMemcpy(d_A, A, sizeof(int) * n * n, cudaMemcpyHostToDevice);
-    cudaMemcpy(d_B, B, sizeof(int) * n * n, cudaMemcpyHostToDevice);
+    cudaMemcpy(id_A, iA, sizeof(int) * n * n, cudaMemcpyHostToDevice);
+    cudaMemcpy(id_B, iB, sizeof(int) * n * n, cudaMemcpyHostToDevice);
 
     // Measure time using CUDA events
-    cudaEvent_t start, stop;
-    cudaEventCreate(&start);
-    cudaEventCreate(&stop);
+    cudaEvent_t istart, istop;
+    cudaEventCreate(&istart);
+    cudaEventCreate(&istop);
 
     // Matrix multiplication for int (matmul_1)
-    cudaEventRecord(start);
-    matmul_1(d_A, d_B, d_C, n, block_dim);
-    cudaEventRecord(stop);
-    cudaEventSynchronize(stop);
+    cudaEventRecord(istart);
+    matmul_1(id_A, id_B, id_C, n, block_dim);
+    cudaEventRecord(istop);
+    cudaEventSynchronize(istop);
 
-    float milliseconds;
-    cudaEventElapsedTime(&milliseconds, start, stop);
+    float imilliseconds;
+    cudaEventElapsedTime(&imilliseconds, istart, istop);
 
-    cudaMemcpy(C, d_C, sizeof(int) * n * n, cudaMemcpyDeviceToHost);
+    cudaMemcpy(iC, id_C, sizeof(int) * n * n, cudaMemcpyDeviceToHost);
 
     // Print the first and last elements of the resulting matrix C
-    std::cout << C[0] << std::endl;
-    std::cout << C[n * n - 1] << std::endl;
+    std::cout << iC[0] << std::endl;
+    std::cout << iC[n * n - 1] << std::endl;
 
     // Print the time taken to run the matrix multiplication in milliseconds
-    std::cout << milliseconds << std::endl;
+    std::cout << imilliseconds << std::endl;
 
     // Clean up
-    delete[] A;
-    delete[] B;
-    delete[] C;
-    cudaFree(d_A);
-    cudaFree(d_B);
-    cudaFree(d_C);
+    delete[] iA;
+    delete[] iB;
+    delete[] iC;
+    cudaFree(id_A);
+    cudaFree(id_B);
+    cudaFree(id_C);
 
 
     // float 
 
         // Create matrices A, B, and C
-    float* A = new float[n * n];
-    float* B = new float[n * n];
-    float* C = new float[n * n];
+    float* fA = new float[n * n];
+    float* fB = new float[n * n];
+    float* fC = new float[n * n];
 
     // Fill matrices A and B with random values (you can modify this as needed)
     srand(time(NULL));
     for (unsigned int i = 0; i < n * n; i++) {
-        A[i] = static_cast<float>(rand()) / RAND_MAX;
-        B[i] = static_cast<float>(rand()) / RAND_MAX;
+        fA[i] = static_cast<float>(rand()) / RAND_MAX;
+        fB[i] = static_cast<float>(rand()) / RAND_MAX;
     }
 
     // Copy matrices to the device
-    float* d_A, * d_B, * d_C;
-    cudaMalloc((void**)&d_A, sizeof(float) * n * n);
-    cudaMalloc((void**)&d_B, sizeof(float) * n * n);
-    cudaMalloc((void**)&d_C, sizeof(float) * n * n);
+    float* fd_A, * fd_B, * fd_C;
+    cudaMalloc((void**)&fd_A, sizeof(float) * n * n);
+    cudaMalloc((void**)&fd_B, sizeof(float) * n * n);
+    cudaMalloc((void**)&fd_C, sizeof(float) * n * n);
 
-    cudaMemcpy(d_A, A, sizeof(float) * n * n, cudaMemcpyHostToDevice);
-    cudaMemcpy(d_B, B, sizeof(float) * n * n, cudaMemcpyHostToDevice);
+    cudaMemcpy(fd_A, fA, sizeof(float) * n * n, cudaMemcpyHostToDevice);
+    cudaMemcpy(fd_B, fB, sizeof(float) * n * n, cudaMemcpyHostToDevice);
 
     // Measure time using CUDA events
-    cudaEvent_t start, stop;
-    cudaEventCreate(&start);
-    cudaEventCreate(&stop);
+    cudaEvent_t fstart, fstop;
+    cudaEventCreate(&fstart);
+    cudaEventCreate(&fstop);
 
     // Matrix multiplication for float (matmul_2)
-    cudaEventRecord(start);
-    matmul_2(d_A, d_B, d_C, n, block_dim);
-    cudaEventRecord(stop);
-    cudaEventSynchronize(stop);
+    cudaEventRecord(fstart);
+    matmul_2(fd_A, fd_B, fd_C, n, block_dim);
+    cudaEventRecord(fstop);
+    cudaEventSynchronize(fstop);
 
-    float milliseconds;
-    cudaEventElapsedTime(&milliseconds, start, stop);
+    float fmilliseconds;
+    cudaEventElapsedTime(&fmilliseconds, fstart, fstop);
 
-    cudaMemcpy(C, d_C, sizeof(float) * n * n, cudaMemcpyDeviceToHost);
+    cudaMemcpy(fC, fd_C, sizeof(float) * n * n, cudaMemcpyDeviceToHost);
 
     // Print the first and last elements of the resulting matrix C
-    std::cout << C[0] << std::endl;
-    std::cout << C[n * n - 1] << std::endl;
+    std::cout << fC[0] << std::endl;
+    std::cout << fC[n * n - 1] << std::endl;
 
     // Print the time taken to run the matrix multiplication in milliseconds
-    std::cout << milliseconds << std::endl;
+    std::cout << fmilliseconds << std::endl;
 
     // Clean up
-    delete[] A;
-    delete[] B;
-    delete[] C;
-    cudaFree(d_A);
-    cudaFree(d_B);
-    cudaFree(d_C);
+    delete[] fA;
+    delete[] fB;
+    delete[] fC;
+    cudaFree(fd_A);
+    cudaFree(fd_B);
+    cudaFree(fd_C);
 
     // doubble
 
         // Create matrices A, B, and C
-    double* A = new double[n * n];
-    double* B = new double[n * n];
-    double* C = new double[n * n];
+    double* dA = new double[n * n];
+    double* dB = new double[n * n];
+    double* dC = new double[n * n];
 
     // Fill matrices A and B with random values (you can modify this as needed)
     srand(time(NULL));
     for (unsigned int i = 0; i < n * n; i++) {
-        A[i] = static_cast<double>(rand()) / RAND_MAX;
-        B[i] = static_cast<double>(rand()) / RAND_MAX;
+        dA[i] = static_cast<double>(rand()) / RAND_MAX;
+        dB[i] = static_cast<double>(rand()) / RAND_MAX;
     }
 
     // Copy matrices to the device
-    double* d_A, * d_B, * d_C;
-    cudaMalloc((void**)&d_A, sizeof(double) * n * n);
-    cudaMalloc((void**)&d_B, sizeof(double) * n * n);
-    cudaMalloc((void**)&d_C, sizeof(double) * n * n);
+    double* dd_A, * dd_B, * dd_C;
+    cudaMalloc((void**)&dd_A, sizeof(double) * n * n);
+    cudaMalloc((void**)&dd_B, sizeof(double) * n * n);
+    cudaMalloc((void**)&dd_C, sizeof(double) * n * n);
 
-    cudaMemcpy(d_A, A, sizeof(double) * n * n, cudaMemcpyHostToDevice);
-    cudaMemcpy(d_B, B, sizeof(double) * n * n, cudaMemcpyHostToDevice);
+    cudaMemcpy(dd_A, dA, sizeof(double) * n * n, cudaMemcpyHostToDevice);
+    cudaMemcpy(dd_B, dB, sizeof(double) * n * n, cudaMemcpyHostToDevice);
 
     // Measure time using CUDA events
-    cudaEvent_t start, stop;
-    cudaEventCreate(&start);
-    cudaEventCreate(&stop);
+    cudaEvent_t dstart, dstop;
+    cudaEventCreate(&dstart);
+    cudaEventCreate(&dstop);
 
     // Matrix multiplication for double (matmul_3)
-    cudaEventRecord(start);
-    matmul_3(d_A, d_B, d_C, n, block_dim);
-    cudaEventRecord(stop);
-    cudaEventSynchronize(stop);
+    cudaEventRecord(dstart);
+    matmul_3(dd_A, dd_B, dd_C, n, block_dim);
+    cudaEventRecord(dstop);
+    cudaEventSynchronize(dstop);
 
-    float milliseconds;
-    cudaEventElapsedTime(&milliseconds, start, stop);
+    float dmilliseconds;
+    cudaEventElapsedTime(&dmilliseconds, dstart, dstop);
 
-    cudaMemcpy(C, d_C, sizeof(double) * n * n, cudaMemcpyDeviceToHost);
+    cudaMemcpy(dC, dd_C, sizeof(double) * n * n, cudaMemcpyDeviceToHost);
 
     // Print the first and last elements of the resulting matrix C
-    std::cout << C[0] << std::endl;
-    std::cout << C[n * n - 1] << std::endl;
+    std::cout << dC[0] << std::endl;
+    std::cout << dC[n * n - 1] << std::endl;
 
     // Print the time taken to run the matrix multiplication in milliseconds
-    std::cout << milliseconds << std::endl;
+    std::cout << dmilliseconds << std::endl;
 
     // Clean up
-    delete[] A;
-    delete[] B;
-    delete[] C;
-    cudaFree(d_A);
-    cudaFree(d_B);
-    cudaFree(d_C);
+    delete[] dA;
+    delete[] dB;
+    delete[] dC;
+    cudaFree(dd_A);
+    cudaFree(dd_B);
+    cudaFree(dd_C);
 
     return 0;
 }
