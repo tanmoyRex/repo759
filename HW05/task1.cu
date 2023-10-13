@@ -25,26 +25,26 @@ int main(int argc, char** argv) {
     const unsigned int block_dim = std::stoi(argv[2]);
 
     // Initialize random number generator
-    srand(static_cast<unsigned>(time(nullptr));
+    srand(static_cast<unsigned>(time(nullptr)));
 
     // Allocate memory for matrices A, B, and C
-    int* d_A, *d_B, *d_C;
-    cudaMalloc((void**)&d_A, n * n * sizeof(int));
-    cudaMalloc((void**)&d_B, n * n * sizeof(int));
-    cudaMalloc((void**)&d_C, n * n * sizeof(int));
+    float* d_A, *d_B, *d_C;
+    cudaMalloc((void**)&d_A, n * n * sizeof(float)); // Change int to float
+    cudaMalloc((void**)&d_B, n * n * sizeof(float)); // Change int to float
+    cudaMalloc((void**)&d_C, n * n * sizeof(float)); // Change int to float
 
     // Host matrices
-    int* h_A = new int[n * n];
-    int* h_B = new int[n * n];
-    int* h_C = new int[n * n];
+    float* h_A = new float[n * n]; // Change int to float
+    float* h_B = new float[n * n]; // Change int to float
+    float* h_C = new float[n * n]; // Change int to float
 
     // Fill matrices A and B with random values
     fillMatrix(h_A, n);
     fillMatrix(h_B, n);
 
     // Copy matrices A and B to device memory
-    cudaMemcpy(d_A, h_A, n * n * sizeof(int), cudaMemcpyHostToDevice);
-    cudaMemcpy(d_B, h_B, n * n * sizeof(int), cudaMemcpyHostToDevice);
+    cudaMemcpy(d_A, h_A, n * n * sizeof(float), cudaMemcpyHostToDevice); // Change int to float
+    cudaMemcpy(d_B, h_B, n * n * sizeof(float), cudaMemcpyHostToDevice); // Change int to float
 
     // Perform matrix multiplication for each type
     cudaEvent_t start, stop;
@@ -58,7 +58,7 @@ int main(int argc, char** argv) {
     cudaEventRecord(stop, 0);
     cudaEventSynchronize(stop);
     cudaEventElapsedTime(&elapsedTime, start, stop);
-    cudaMemcpy(h_C, d_C, n * n * sizeof(int), cudaMemcpyDeviceToHost);
+    cudaMemcpy(h_C, d_C, n * n * sizeof(float), cudaMemcpyDeviceToHost); // Change int to float
     std::cout << h_C[0] << std::endl;
     std::cout << h_C[n * n - 1] << std::endl;
     std::cout << elapsedTime << " ms" << std::endl;
@@ -71,7 +71,7 @@ int main(int argc, char** argv) {
     cudaEventRecord(stop, 0);
     cudaEventSynchronize(stop);
     cudaEventElapsedTime(&elapsedTime, start, stop);
-    cudaMemcpy(h_C, d_C, n * n * sizeof(int), cudaMemcpyDeviceToHost);
+    cudaMemcpy(h_C, d_C, n * n * sizeof(float), cudaMemcpyDeviceToHost); // Change int to float
     std::cout << h_C[0] << std::endl;
     std::cout << h_C[n * n - 1] << std::endl;
     std::cout << elapsedTime << " ms" << std::endl;
@@ -84,7 +84,7 @@ int main(int argc, char** argv) {
     cudaEventRecord(stop, 0);
     cudaEventSynchronize(stop);
     cudaEventElapsedTime(&elapsedTime, start, stop);
-    cudaMemcpy(h_C, d_C, n * n * sizeof(int), cudaMemcpyDeviceToHost);
+    cudaMemcpy(h_C, d_C, n * n * sizeof(float), cudaMemcpyDeviceToHost); // Change int to float
     std::cout << h_C[0] << std::endl;
     std::cout << h_C[n * n - 1] << std::endl;
     std::cout << elapsedTime << " ms" << std::endl;
