@@ -1,82 +1,55 @@
-#include "matmul.cuh"
-#include <iostream>
-#include <cstddef>
+#include <stdio.h>
+#include <stdlib.h>
 
-template <typename T>
-__global__ void matmul_kernel(const T *A, const T *B, T *C, int n){
-    
-    // Delegate shared memory and identify data type
-    extern __shared__ char sharedmem[];
-    T *csub = sharedmem;
-    T *As = (T*)&csub[1];
-    T *Bs = (T*)&As[n*n];
-    T * s_data = reinterpret_cast<T *>(sharedmem);
+#define TILE_WIDTH 16
 
-    // identify block index
-    int blockx = blockIdx.x;
-    int blocky = blockIdx.y;
+__global__ void matmul_kernel(const int *A, const int *B, int *C, int n) {
+    __shared__ int As[TILE_WIDTH][TILE_WIDTH];
+    __shared__ int Bs[TILE_WIDTH][TILE_WIDTH];
 
-    // identify Thread index
-    int threadx = threadIdx.x;
-    int thready = threadIdx.y;
+    int bx = blockIdx.x;
+    int by = blockIdx.y;
+    int tx = threadIdx.x;
+    int ty = threadIdx.y;
 
-// Index of the first sub-matrix of A processed by the block
-    int Astart= w * blockDim.x * blocky;
+    int row = by * TILE_WIDTH + ty;
+    int col = bx * TILE_WIDTH + tx;
 
-// Index of the last sub-matrix of A processed by the block
-    int Aend = Astart + n -1;
+    int sum = 0;
+    for (int i = 0; i < n / TILE_WIDTH; ++i) {
+        As[ty][tx] = A[row * n + i * TILE_WIDTH + tx];
+        Bs[ty][tx] = B[(i * TILE_WIDTH + ty) * n + col];
+        __syncthreads();
 
-    int Astep = blockDim.x;
-    int Bstart = blockDim.x * blockx;
-    int Bstep = blockDim.x * n;
-    
-
-
-    for (int a = Astart, b = Bstart; a <= AEnd; a += aStep, b += bStep) {
-        // Load tiles from global memory into shared memory; each
-        // thread loads one element of the two tiles from A & B
-        As[ty][tx] = A[a + wA* ty + tx];
-        Bs[ty][tx] = B[b + wB* ty + tx];
-
-    // Load tiles from global memory into shared memory; each
-    // thread loads one element of the two tiles from A & B
-    As[ty][tx] = A[a + wA* ty + tx];Bs[ty][tx] = B[b + wB* ty + tx];
-    // Synchronize to make sure the matrices are loaded
-    __syncthreads();
-    // Each thread in this block computes one element
-    // of the block sub-matrix (tile).  Thread with indexes
-    // ty and txcomputes in this tile the entry [ty][tx].
-    for (int k = 0; k < BLOCK_SIZE; ++k){
-    Csub+= As[ty][k] * Bs[k][tx];
-    // Synchronize to make sure that the preceding
-    // computation is done before loading two new// sub-matrices of A and B in the next iteration
-    __syncthreads();}
+        for (int j = 0; j < TILE_WIDTH; ++j) {
+            sum += As[ty][j] * Bs[j][tx];
+        }
+        __syncthreads();
     }
-// Write the block sub-matrix to global memory;
-// each thread writes one element
-int c = wB* BLOCK_SIZE * by + BLOCK_SIZE * bx;
-C[c + wB* ty + tx] = Csub;
-    
+
+    C[row * n + col] = sum;
 }
 
 __host__ void matmul_1(const int *A, const int *B, int *C, unsigned int n,
-                       unsigned int block_dim){
-    dim3 dimBlock(block_dim,block_dim);
-    dim3 dimGrid( n/dimBlock.x, n/dimBlock.y);                    
-    matmul_kernel<<<dimGrid,dimBlock,block_dim*block_dim*sizeof(int)>>>(A,B,C,);
-                       }
+                       unsigned int block_dim) {
+    dim3 dimBlock(block_dim, block_dim);
+    dim3 dimGrid(n / block_dim, n / block_dim);
+    matmul_kernel<<<dimGrid, dimBlock>>>(A, B, C, n);
+    cudaDeviceSynchronize();
+}
 
-__host__ void matmul_2(const float *A, const float *B, float *C, unsigned int n,
-                       unsigned int block_dim){
-    dim3 dimBlock(block_dim,block_dim);
-    dim3 dimGrid( n/dimBlock.x, n/dimBlock.y);                    
-    matmul_kernel<<<dimGrid,dimBlock,block_dim*block_dim*sizeof(float)>>>(A,B,C,n);
-
-                       }
+__host__ void matmul_2(const float *A, const float *B, float *C,
+                       unsigned int n, unsigned int block_dim) {
+    dim3 dimBlock(block_dim, block_dim);
+    dim3 dimGrid(n / block_dim, n / block_dim);
+    matmul_kernel<<<dimGrid, dimBlock>>>(A, B, C, n);
+    cudaDeviceSynchronize();
+}
 
 __host__ void matmul_3(const double *A, const double *B, double *C,
-                       unsigned int n, unsigned int block_dim){
-    dim3 dimBlock(block_dim,block_dim);
-    dim3 dimGrid( n/dimBlock.x, n/dimBlock.y);                    
-    matmul_kernel<<<dimGrid,dimBlock,block_dim*block_dim*sizeof(double)>>>(A,B,C,n);
-                       }
+                       unsigned int n, unsigned int block_dim) {
+    dim3 dimBlock(block_dim, block_dim);
+    dim3 dimGrid(n / block_dim, n / block_dim);
+    matmul_kernel<<<dimGrid, dimBlock>>>(A, B, C, n);
+    cudaDeviceSynchronize();
+}
