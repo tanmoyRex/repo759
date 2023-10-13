@@ -42,7 +42,7 @@ file:
 
 folder/directory:
 >> scp -r mhassan22@euler.wacc.wisc.edu:~/path/to/src path/to/dest
->>example:  scp mhassan22@euler.wacc.wisc.edu:~/repo759/HW05 I:\
+>>example:  scp -r mhassan22@euler.wacc.wisc.edu:~/repo759/HW05 I:\
 
 ### Git Clone to Euler
 >> git clone https://git.doit.wisc.edu/MHASSAN22/repo759.git
