@@ -3,7 +3,7 @@
 
 #define TILE_WIDTH 16
 
-__global__ void matmul_kernel(const int *A, const int *B, int *C, int n) {
+__global__ void matmul_kernel(const T *A, const T *B, T *C, T n) {
     __shared__ int As[TILE_WIDTH][TILE_WIDTH];
     __shared__ int Bs[TILE_WIDTH][TILE_WIDTH];
 
