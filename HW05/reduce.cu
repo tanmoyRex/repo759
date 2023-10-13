@@ -3,7 +3,8 @@
 #include <cuda_runtime.h>
 #include <stdio.h>
 
-#define THREADS_PER_BLOCK 256
+//#define THREADS_PER_BLOCK 256
+#define THREADS_PER_BLOCK 2048
 
 // Define a macro for checking CUDA errors
 #define CUDA_CHECK_ERROR(err)                                    \

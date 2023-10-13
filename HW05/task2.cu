@@ -53,8 +53,8 @@ int main(int argc, char* argv[]) {
     cudaMemcpy(&result, d_output, sizeof(float), cudaMemcpyDeviceToHost);
 
     // Print the result and time taken
-    std::cout << result << std::endl;
-    std::cout << milliseconds << std::endl;
+    std::cout << std::endl;
+    std::cout << std::endl;
 
     // Clean up
     cudaFree(d_input);

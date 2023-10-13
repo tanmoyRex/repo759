@@ -18,11 +18,11 @@ nvcc task1.cu matmul.cu -Xcompiler -O3 -Xcompiler -Wall -Xptxas -O3 -std c++17 -
 for exp in {5..11}; do
     n=$((2 ** exp))
 
-    # Run task1 for threads_per_block = 1024
-    block_dim=1024
+    # Run task1 for threads_per_block = 16
+    block_dim=16
     ./task1 $n $block_dim >> task1_output_${block_dim}.txt
 
     # Run task1 for double the number of threads_per_block
-    block_dim=$((2 * 1024))
+    block_dim=$((2 * 16))
     ./task1 $n $block_dim >> task1_output_${block_dim}.txt
 done
