@@ -1,30 +1,22 @@
 // reduce.cu
 #include "reduce.cuh"
-#include <cuda_runtime.h>
-#include <stdio.h>
 
-//#define THREADS_PER_BLOCK 256
-#define THREADS_PER_BLOCK 2048
-
-// Define a macro for checking CUDA errors
-#define CUDA_CHECK_ERROR(err)                                    \
-    do {                                                          \
-        if (err != cudaSuccess) {                                 \
-            fprintf(stderr, "CUDA error in %s at line %d: %s\n",   \
-                __FILE__, __LINE__, cudaGetErrorString(err));     \
-            exit(err);                                            \
-        }                                                         \
-    } while (0)
-
-// Reduction kernel using "First Add During Load" (Reduction #4)
-__global__ void reduce_kernel(float* g_idata, float* g_odata, unsigned int n) {
+// Reduction kernel with the "First Add During Load" approach
+__global__ void reduce_kernel(float *g_idata, float *g_odata, unsigned int n) {
+    // Load data into shared memory
     extern __shared__ float sdata[];
     unsigned int tid = threadIdx.x;
     unsigned int i = blockIdx.x * blockDim.x + threadIdx.x;
 
-    sdata[tid] = (i < n) ? g_idata[i] : 0;
+    if (i < n) {
+        sdata[tid] = g_idata[i];
+    } else {
+        sdata[tid] = 0.0f;
+    }
+
     __syncthreads();
 
+    // Reduce within the block
     for (unsigned int s = 1; s < blockDim.x; s *= 2) {
         if (tid % (2 * s) == 0) {
             sdata[tid] += sdata[tid + s];
@@ -32,35 +24,39 @@ __global__ void reduce_kernel(float* g_idata, float* g_odata, unsigned int n) {
         __syncthreads();
     }
 
+    // Write the block's sum to global memory
     if (tid == 0) {
         g_odata[blockIdx.x] = sdata[0];
     }
 }
 
-// Perform reduction on the input array
-__host__ void reduce(float** input, float** output, unsigned int N, unsigned int threads_per_block) {
+// Host function to perform the reduction
+__host__ void reduce(float **input, float **output, unsigned int N, unsigned int threads_per_block) {
+    // Determine the number of blocks and threads per block
     unsigned int num_blocks = (N + threads_per_block - 1) / threads_per_block;
-    float* d_input = *input;
-    float* d_output = *output;
+    unsigned int num_blocks_orig = num_blocks;
 
     while (num_blocks > 1) {
-        dim3 grid(num_blocks, 1, 1);
-        dim3 block(threads_per_block, 1, 1);
+        // Allocate device memory for input and output
+        float *d_input, *d_output;
+        cudaMalloc((void**)&d_input, num_blocks * sizeof(float));
+        cudaMalloc((void**)&d_output, num_blocks * sizeof(float));
 
-        // Allocate shared memory for the kernel
-        size_t shared_mem_size = threads_per_block * sizeof(float);
+        // Copy the input data to the device
+        cudaMemcpy(d_input, *input, num_blocks_orig * sizeof(float), cudaMemcpyDeviceToDevice);
 
         // Launch the reduction kernel
-        reduce_kernel<<<grid, block, shared_mem_size>>>(d_input, d_output, N);
+        reduce_kernel<<<num_blocks, threads_per_block, threads_per_block * sizeof(float)>>>(
+            d_input, d_output, num_blocks_orig);
 
-        // Update input and output pointers for the next iteration
-        d_input = d_output;
+        // Update input and output pointers
+        *input = d_output;
+        *output = d_input;
+
+        // Update the number of blocks for the next iteration
         num_blocks = (num_blocks + threads_per_block - 1) / threads_per_block;
     }
 
-    // Copy the final result back to the host
-    CUDA_CHECK_ERROR(cudaMemcpy(*output, d_output, sizeof(float), cudaMemcpyDeviceToDevice));
-    
-    // Ensure all GPU work is completed before returning
+    // Synchronize for timing purposes
     cudaDeviceSynchronize();
 }
