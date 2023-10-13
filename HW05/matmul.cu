@@ -1,49 +1,88 @@
 #include "matmul.cuh"
 
-// Template function for integer matrices
+#include <stdio.h>
+
+// Define the TILE_DIM (tile size) for shared memory and BLOCK_SIZE (block size) for threads per block.
+#define TILE_DIM 32
+#define BLOCK_SIZE 32
+
+// Device function to perform matrix multiplication for the given data type.
 template <typename T>
-__global__ void matmul_kernel(const T *A, const T *B, T *C, unsigned int n) {
-    // Calculate the row and column indices
+__device__ void matrixMul(const T* A, const T* B, T* C, int n) {
     int row = blockIdx.y * blockDim.y + threadIdx.y;
     int col = blockIdx.x * blockDim.x + threadIdx.x;
 
     T sum = 0;
 
-    // Shared memory for tiles
-    __shared__ T tileA[block_dim][block_dim];
-    __shared__ T tileB[block_dim][block_dim];
-
-    for (int k = 0; k < n / block_dim; k++) {
-        // Load tiles into shared memory
-        tileA[threadIdx.y][threadIdx.x] = A[row * n + k * block_dim + threadIdx.x];
-        tileB[threadIdx.y][threadIdx.x] = B[(k * block_dim + threadIdx.y) * n + col];
-
-        // Synchronize to make sure the tiles are loaded
-        __syncthreads();
-
-        // Compute the product for the tile
-        for (int i = 0; i < block_dim; i++) {
-            sum += tileA[threadIdx.y][i] * tileB[i][threadIdx.x];
-        }
-
-        // Synchronize to make sure all multiplications are done
-        __syncthreads();
+    for (int i = 0; i < n; i++) {
+        sum += A[row * n + i] * B[i * n + col];
     }
 
-    // Store the result in C
     C[row * n + col] = sum;
 }
 
-// Template function for matrix multiplication
+// Kernel to perform matrix multiplication using shared memory tiles.
 template <typename T>
-__host__ void matmul(const T *A, const T *B, T *C, unsigned int n, unsigned int block_dim) {
-    dim3 threads(block_dim, block_dim);
-    dim3 blocks(n / block_dim, n / block_dim);
-    matmul_kernel<<<blocks, threads>>>(A, B, C, n);
-    cudaDeviceSynchronize(); // For timing purposes
+__global__ void matmul_kernel(const T* A, const T* B, T* C, int n) {
+    int bx = blockIdx.x;
+    int by = blockIdx.y;
+
+    int tx = threadIdx.x;
+    int ty = threadIdx.y;
+
+    __shared__ T As[TILE_DIM][TILE_DIM];
+    __shared__ T Bs[TILE_DIM][TILE_DIM];
+
+    int aBegin = n * TILE_DIM * by;
+    int aEnd = aBegin + n - 1;
+    int aStep = TILE_DIM;
+
+    int bBegin = TILE_DIM * bx;
+    int bStep = TILE_DIM * n;
+
+    T Csub = 0;
+
+    for (int a = aBegin, b = bBegin; a <= aEnd; a += aStep, b += bStep) {
+        As[ty][tx] = A[a + n * ty + tx];
+        Bs[ty][tx] = B[b + n * ty + tx];
+
+        __syncthreads();
+
+        for (int k = 0; k < TILE_DIM; k++) {
+            Csub += As[ty][k] * Bs[k][tx];
+        }
+
+        __syncthreads();
+    }
+
+    int row = by * TILE_DIM + ty;
+    int col = bx * TILE_DIM + tx;
+
+    C[row * n + col] = Csub;
 }
 
-// Instantiate the functions for different data types
-template void matmul(const int *A, const int *B, int *C, unsigned int n, unsigned int block_dim);
-template void matmul(const float *A, const float *B, float *C, unsigned int n, unsigned int block_dim);
-template void matmul(const double *A, const double *B, double *C, unsigned int n, unsigned int block_dim);
+// Host function to invoke the kernel for matrix multiplication.
+template <typename T>
+__host__ void matmul(const T* A, const T* B, T* C, unsigned int n, unsigned int block_dim) {
+    dim3 dimGrid(n / block_dim, n / block_dim);
+    dim3 dimBlock(TILE_DIM, TILE_DIM);
+
+    matmul_kernel<<<dimGrid, dimBlock>>>(A, B, C, n);
+    cudaDeviceSynchronize();
+}
+
+// Template specializations for different data types.
+template <>
+__host__ void matmul_1(const int* A, const int* B, int* C, unsigned int n, unsigned int block_dim) {
+    matmul(A, B, C, n, block_dim);
+}
+
+template <>
+__host__ void matmul_2(const float* A, const float* B, float* C, unsigned int n, unsigned int block_dim) {
+    matmul(A, B, C, n, block_dim);
+}
+
+template <>
+__host__ void matmul_3(const double* A, const double* B, double* C, unsigned int n, unsigned int block_dim) {
+    matmul(A, B, C, n, block_dim);
+}
