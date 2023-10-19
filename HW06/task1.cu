@@ -28,6 +28,14 @@ int main(int argc, char** argv) {
     C[i] = 0.0f;
   }
 
+  // Create temporary copies of the A and B matrices
+  float* A_temp = new float[n * n];
+  float* B_temp = new float[n * n];
+
+  // Copy the values of the A and B matrices to the temporary copies
+  memcpy(A_temp, A, sizeof(float) * n * n);
+  memcpy(B_temp, B, sizeof(float) * n * n);
+
   // Create a cuBLAS handle
   cublasHandle_t handle;
   cublasCreate(&handle);
@@ -41,7 +49,7 @@ int main(int argc, char** argv) {
 
   for (int i = 0; i < n_tests; i++) {
     cudaEventRecord(start_event, 0);
-    mmul(handle, A, B, C, n);
+    mmul(handle, A_temp, B_temp, C, n);
     cudaEventRecord(stop_event, 0);
     cudaEventSynchronize(stop_event);
 
@@ -61,10 +69,12 @@ int main(int argc, char** argv) {
   // Destroy the cuBLAS handle
   cublasDestroy(handle);
 
-  // Delete the matrices A, B, and C
+  // Delete the matrices A, B, C, A_temp, and B_temp
   delete[] A;
   delete[] B;
   delete[] C;
+  delete[] A_temp;
+  delete[] B_temp;
 
   return 0;
 }
