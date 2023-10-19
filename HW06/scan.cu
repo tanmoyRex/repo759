@@ -1,39 +1,53 @@
+// Author: Nic Olsen
+
 #include "scan.cuh"
+#include <cuda_runtime.h>
 
-__global__ void hillis_steele(const float* input, float* output, unsigned int n, unsigned int threads_per_block) {
-  // Each thread computes the prefix sum of a subarray of the input array.
-  int thread_id = threadIdx.x + blockIdx.x * blockDim.x;
-  int stride = threads_per_block;
-  float sum = 0;
-  for (int i = thread_id; i < n; i += stride) {
-    sum += input[i];
-    output[i] = sum;
-  }
+// Kernel for the Hillis-Steele scan
+__global__ void hillis_steele(float* input, float* output, unsigned int n) {
+    extern __shared__ float temp[];
+    int tid = threadIdx.x;
+    int pout = 0, pin = 1;
 
-  // Each thread computes the prefix sum of the prefix sums of its subarray and the subarray of the thread to its left.
-  stride /= 2;
-  for (int i = thread_id - stride; i >= 0; i -= stride) {
-    output[i] += output[i + stride];
-  }
+    // Load input into shared memory
+    temp[pout * n + tid] = (tid > 0) ? input[tid - 1] : 0;
+    __syncthreads();
+
+    for (int offset = 1; offset < n; offset *= 2) {
+        pout = 1 - pout;
+        pin = 1 - pout;
+        if (tid >= offset) {
+            temp[pout * n + tid] = temp[pin * n + tid] + temp[pin * n + tid - offset];
+        } else {
+            temp[pout * n + tid] = temp[pin * n + tid];
+        }
+        __syncthreads();
+    }
+
+    output[tid] = temp[pout * n + tid];
 }
 
+// Wrapper function to call the Hillis-Steele scan kernel
 __host__ void scan(const float* input, float* output, unsigned int n, unsigned int threads_per_block) {
-  // If n is not a multiple of threads_per_block, we need to allocate a temporary array to store the prefix sums of the last subarray.
-  float* temp = nullptr;
-  if (n % threads_per_block != 0) {
-    temp = new float[threads_per_block];
-  }
+    float* d_input;
+    float* d_output;
+    int num_blocks = (n + threads_per_block - 1) / threads_per_block;
 
-  // Launch the Hillis-Steele kernel to compute the scan of the input array.
-  hillis_steele<<<n / threads_per_block, threads_per_block>>>(input, output, n, threads_per_block);
+    // Allocate device memory
+    cudaMalloc((void**)&d_input, n * sizeof(float));
+    cudaMalloc((void**)&d_output, n * sizeof(float));
 
-  // If n is not a multiple of threads_per_block, we need to copy the prefix sums of the last subarray from the temporary array to the output array.
-  if (n % threads_per_block != 0) {
-    memcpy(&output[n - threads_per_block], temp, threads_per_block * sizeof(float));
-  }
+    // Copy input data to device
+    cudaMemcpy(d_input, input, n * sizeof(float), cudaMemcpyHostToDevice);
 
-  // If we allocated a temporary array, delete it.
-  if (temp != nullptr) {
-    delete[] temp;
-  }
+    // Launch the Hillis-Steele scan kernel
+    hillis_steele<<<num_blocks, threads_per_block, threads_per_block * sizeof(float)>>>(d_input, d_output, n);
+    cudaDeviceSynchronize();
+
+    // Copy the result back to the host
+    cudaMemcpy(output, d_output, n * sizeof(float), cudaMemcpyDeviceToHost);
+
+    // Free device memory
+    cudaFree(d_input);
+    cudaFree(d_output);
 }
