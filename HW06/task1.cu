@@ -1,80 +1,69 @@
 #include <iostream>
-#include <cublas_v2.h>
+#include <cstdlib>
+#include <ctime>
+#include <cuda_runtime.h>
+
 #include "mmul.h"
 
-using namespace std;
+int main(int argc, char* argv[]) {
+    if (argc != 3) {
+        std::cerr << "Usage: " << argv[0] << " n n_tests" << std::endl;
+        return 1;
+    }
 
-int main(int argc, char** argv) {
-  // Check if the correct number of command line arguments are provided
-  if (argc != 3) {
-    cout << "Usage: ./task1 n n_tests" << endl;
-    cout << "Where n is the matrix size and n_tests is the number of tests to run" << endl;
-    return 1;
-  }
+    int n = std::atoi(argv[1);
+    int n_tests = std::atoi(argv[2);
 
-  // Get the matrix size and number of tests from the command line arguments
-  int n = stoi(argv[1]);
-  int n_tests = stoi(argv[2]);
+    // Allocate memory for matrices A, B, and C in managed memory
+    float* A, * B, * C;
+    cudaMallocManaged(&A, n * n * sizeof(float));
+    cudaMallocManaged(&B, n * n * sizeof(float));
+    cudaMallocManaged(&C, n * n * sizeof(float));
 
-  // Create three n×n matrices, A, B, and C, stored in column-major order in managed memory with random float numbers in the range [-1, 1]
-  const float* A = new float[n * n];
-  const float* B = new float[n * n];
-  float* C = new float[n * n];
+    // Initialize A and B with random values in the range [-1, 1]
+    std::srand(static_cast<unsigned>(std::time(nullptr)));
+    for (int i = 0; i < n * n; ++i) {
+        A[i] = static_cast<float>(rand()) / static_cast<float>(RAND_MAX) * 2.0f - 1.0f;
+        B[i] = static_cast<float>(rand()) / static_cast<float>(RAND_MAX) * 2.0f - 1.0f;
+    }
 
-  srand(time(NULL));
-  for (int i = 0; i < n * n; i++) {
-    A[i] = -1.0f + (2.0f * rand()) / RAND_MAX;
-    B[i] = -1.0f + (2.0f * rand()) / RAND_MAX;
-    C[i] = 0.0f;
-  }
+    // Create a cuBLAS handle
+    cublasHandle_t handle;
+    cublasCreate(&handle);
 
-  // Create temporary copies of the A and B matrices
-  float* A_temp = new float[n * n];
-  float* B_temp = new float[n * n];
+    // Create CUDA events for timing
+    cudaEvent_t start, stop;
+    cudaEventCreate(&start);
+    cudaEventCreate(&stop);
 
-  // Copy the values of the A and B matrices to the temporary copies
-  memcpy(A_temp, A, sizeof(float) * n * n);
-  memcpy(B_temp, B, sizeof(float) * n * n);
+    // Timing variables
+    float total_time = 0.0f;
 
-  // Create a cuBLAS handle
-  cublasHandle_t handle;
-  cublasCreate(&handle);
+    // Perform mmul and time n_tests iterations
+    for (int i = 0; i < n_tests; ++i) {
+        cudaEventRecord(start);
+        mmul(handle, A, B, C, n);
+        cudaEventRecord(stop);
+        cudaEventSynchronize(stop);
 
-  // Measure the average time taken by a single call to mmul in milliseconds using CUDA events
-  cudaEvent_t start_event, stop_event;
-  float total_time = 0.0f;
+        float elapsed_time;
+        cudaEventElapsedTime(&elapsed_time, start, stop);
+        total_time += elapsed_time;
+    }
 
-  cudaEventCreate(&start_event);
-  cudaEventCreate(&stop_event);
+    // Calculate the average time
+    float average_time = total_time / n_tests;
 
-  for (int i = 0; i < n_tests; i++) {
-    cudaEventRecord(start_event, 0);
-    mmul(handle, A_temp, B_temp, C, n);
-    cudaEventRecord(stop_event, 0);
-    cudaEventSynchronize(stop_event);
+    // Print the result (average time in milliseconds)
+    std::cout << average_time << std::endl;
 
-    // Calculate the time taken for a single call to mmul in milliseconds
-    float time = 0.0f;
-    cudaEventElapsedTime(&time, start_event, stop_event);
+    // Clean up
+    cudaFree(A);
+    cudaFree(B);
+    cudaFree(C);
+    cublasDestroy(handle);
+    cudaEventDestroy(start);
+    cudaEventDestroy(stop);
 
-    total_time += time;
-  }
-
-  // Calculate the average time taken for a single call to mmul in milliseconds
-  float average_time = total_time / n_tests;
-
-  // Print the average time taken for a single call to mmul in milliseconds
-  cout << average_time << endl;
-
-  // Destroy the cuBLAS handle
-  cublasDestroy(handle);
-
-  // Delete the matrices A, B, C, A_temp, and B_temp
-  delete[] A;
-  delete[] B;
-  delete[] C;
-  delete[] A_temp;
-  delete[] B_temp;
-
-  return 0;
+    return 0;
 }
