@@ -1,53 +1,71 @@
-// Author: Nic Olsen
-
 #include "scan.cuh"
-#include <cuda_runtime.h>
 
-// Kernel for the Hillis-Steele scan
-__global__ void hillis_steele(float* input, float* output, unsigned int n) {
-    extern __shared__ float temp[];
-    int tid = threadIdx.x;
-    int pout = 0, pin = 1;
-
-    // Load input into shared memory
-    temp[pout * n + tid] = (tid > 0) ? input[tid - 1] : 0;
-    __syncthreads();
-
-    for (int offset = 1; offset < n; offset *= 2) {
-        pout = 1 - pout;
-        pin = 1 - pout;
-        if (tid >= offset) {
-            temp[pout * n + tid] = temp[pin * n + tid] + temp[pin * n + tid - offset];
-        } else {
-            temp[pout * n + tid] = temp[pin * n + tid];
-        }
-        __syncthreads();
-    }
-
-    output[tid] = temp[pout * n + tid];
+// Allocates additional memory to help complete the scan.
+__device__ float* allocate_scratch_memory(unsigned int n) {
+  float* scratch_memory;
+  cudaMalloc(&scratch_memory, n * sizeof(float));
+  if (scratch_memory == nullptr) {
+    return nullptr;
+  }
+  return scratch_memory;
 }
 
-// Wrapper function to call the Hillis-Steele scan kernel
+// Copies the input array to the scratch memory, with padding to ensure that the
+// array is a multiple of the block size.
+__device__ void copy_input_to_scratch_memory(const float* input, float* scratch_memory, unsigned int n, unsigned int threads_per_block) {
+  for (unsigned int i = 0; i < n; i++) {
+    scratch_memory[i] = input[i];
+  }
+
+  // Pad the scratch memory with zeros to ensure that it is a multiple of the
+  // block size.
+  for (unsigned int i = n; i < (n + threads_per_block - 1) / threads_per_block * threads_per_block; i++) {
+    scratch_memory[i] = 0;
+  }
+}
+
+// Copies the scratch memory back to the output array.
+__device__ void copy_scratch_memory_to_output(float* scratch_memory, float* output, unsigned int n) {
+  for (unsigned int i = 0; i < n; i++) {
+    output[i] = scratch_memory[i];
+  }
+}
+
+// Performs an inclusive scan on a single block of threads.
+__global__ void hillis_steele(float* scratch_memory, unsigned int n, unsigned int threads_per_block) {
+  // Each thread computes the prefix sum of the elements in its own block.
+  __shared__ float block_prefix_sum[threads_per_block];
+  block_prefix_sum[threadIdx.x] = scratch_memory[threadIdx.x];
+  for (unsigned int i = 1; i < threads_per_block; i *= 2) {
+    __syncthreads();
+    if (threadIdx.x >= i) {
+      block_prefix_sum[threadIdx.x] += block_prefix_sum[threadIdx.x - i];
+    }
+  }
+
+  // Each thread copies its prefix sum to the scratch memory at the corresponding
+  // index in the global array.
+  scratch_memory[threadIdx.x] = block_prefix_sum[threadIdx.x];
+}
+
 __host__ void scan(const float* input, float* output, unsigned int n, unsigned int threads_per_block) {
-    float* d_input;
-    float* d_output;
-    int num_blocks = (n + threads_per_block - 1) / threads_per_block;
+  // Allocate scratch memory.
+  float* scratch_memory = allocate_scratch_memory(n);
+  if (scratch_memory == nullptr) {
+    return;
+  }
 
-    // Allocate device memory
-    cudaMalloc((void**)&d_input, n * sizeof(float));
-    cudaMalloc((void**)&d_output, n * sizeof(float));
+  // Copy the input array to the scratch memory.
+  copy_input_to_scratch_memory(input, scratch_memory, n, threads_per_block);
 
-    // Copy input data to device
-    cudaMemcpy(d_input, input, n * sizeof(float), cudaMemcpyHostToDevice);
+  // Launch the hillis_steele kernel in a 1D configuration.
+  unsigned int blocks_per_grid = (n + threads_per_block - 1) / threads_per_block;
+  hillis_steele<<<blocks_per_grid, threads_per_block>>>(scratch_memory, n, threads_per_block);
+  cudaDeviceSynchronize();
 
-    // Launch the Hillis-Steele scan kernel
-    hillis_steele<<<num_blocks, threads_per_block, threads_per_block * sizeof(float)>>>(d_input, d_output, n);
-    cudaDeviceSynchronize();
+  // Copy the scratch memory back to the output array.
+  copy_scratch_memory_to_output(scratch_memory, output, n);
 
-    // Copy the result back to the host
-    cudaMemcpy(output, d_output, n * sizeof(float), cudaMemcpyDeviceToHost);
-
-    // Free device memory
-    cudaFree(d_input);
-    cudaFree(d_output);
+  // Free the scratch memory.
+  cudaFree(scratch_memory);
 }
