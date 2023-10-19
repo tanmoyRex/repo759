@@ -2,6 +2,9 @@
 #include <iostream>
 #include <cuda.h>
 #include "scan.cuh"
+#include <curand.h>
+#include <curand_kernel.h>
+
 
 int main(int argc, char** argv) {
   // Check the number of command line arguments.
