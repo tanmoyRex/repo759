@@ -1,4 +1,5 @@
 #include <iostream>
+#include <random>
 #include <cublas_v2.h>
 #include "mmul.h"
 
