@@ -18,8 +18,8 @@ int main(int argc, char** argv) {
   int n_tests = stoi(argv[2]);
 
   // Create three n×n matrices, A, B, and C, stored in column-major order in managed memory with random float numbers in the range [-1, 1]
-  const float* A = new float[n * n];
-  const float* B = new float[n * n];
+  float* A = new float[n * n];
+  float* B = new float[n * n];
   float* C = new float[n * n];
 
   std::random_device rd;
