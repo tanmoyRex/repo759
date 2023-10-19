@@ -11,7 +11,7 @@ int main(int argc, char* argv[]) {
     }
 
     int n = std::atoi(argv[1]);
-    int threads_per_block = std::atoi(argv[2);
+    int threads_per_block = std::atoi(argv[2]);
 
     float* input = new float[n];
     float* output = new float[n];
