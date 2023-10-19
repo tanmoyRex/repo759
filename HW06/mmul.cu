@@ -1,10 +1,9 @@
 #include "mmul.h"
 
 void mmul(cublasHandle_t handle, const float* A, const float* B, float* C, int n) {
-    // Define the constants for the GEMM operation
-    const float alpha = 1.0f;
-    const float beta = 1.0f;
+  // Perform the matrix-matrix multiplication using cuBLAS
+  cublasSgemm(handle, CUBLAS_OP_N, CUBLAS_OP_N, n, n, n, 1.0f, A, n, B, n, 1.0f, C, n);
 
-    // Perform GEMM using cuBLAS
-    cublasSgemm(handle, CUBLAS_OP_N, CUBLAS_OP_N, n, n, n, &alpha, A, n, B, n, &beta, C, n);
+  // Synchronize the GPU to ensure that the operation is complete
+  cudaDeviceSynchronize();
 }

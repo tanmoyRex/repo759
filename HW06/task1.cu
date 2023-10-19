@@ -1,69 +1,70 @@
 #include <iostream>
-#include <cstdlib>
-#include <ctime>
-#include <cuda_runtime.h>
-
+#include <cublas_v2.h>
 #include "mmul.h"
 
-int main(int argc, char* argv[]) {
-    if (argc != 3) {
-        std::cerr << "Usage: " << argv[0] << " n n_tests" << std::endl;
-        return 1;
-    }
+using namespace std;
 
-    int n = std::atoi(argv[1);
-    int n_tests = std::atoi(argv[2);
+int main(int argc, char** argv) {
+  // Check if the correct number of command line arguments are provided
+  if (argc != 3) {
+    cout << "Usage: ./task1 n n_tests" << endl;
+    cout << "Where n is the matrix size and n_tests is the number of tests to run" << endl;
+    return 1;
+  }
 
-    // Allocate memory for matrices A, B, and C in managed memory
-    float* A, * B, * C;
-    cudaMallocManaged(&A, n * n * sizeof(float));
-    cudaMallocManaged(&B, n * n * sizeof(float));
-    cudaMallocManaged(&C, n * n * sizeof(float));
+  // Get the matrix size and number of tests from the command line arguments
+  int n = stoi(argv[1]);
+  int n_tests = stoi(argv[2]);
 
-    // Initialize A and B with random values in the range [-1, 1]
-    std::srand(static_cast<unsigned>(std::time(nullptr)));
-    for (int i = 0; i < n * n; ++i) {
-        A[i] = static_cast<float>(rand()) / static_cast<float>(RAND_MAX) * 2.0f - 1.0f;
-        B[i] = static_cast<float>(rand()) / static_cast<float>(RAND_MAX) * 2.0f - 1.0f;
-    }
+  // Create three n×n matrices, A, B, and C, stored in column-major order in managed memory with random float numbers in the range [-1, 1]
+  float* A = new float[n * n];
+  float* B = new float[n * n];
+  float* C = new float[n * n];
 
-    // Create a cuBLAS handle
-    cublasHandle_t handle;
-    cublasCreate(&handle);
+  srand(time(NULL));
+  for (int i = 0; i < n * n; i++) {
+    A[i] = -1.0f + (2.0f * rand()) / RAND_MAX;
+    B[i] = -1.0f + (2.0f * rand()) / RAND_MAX;
+    C[i] = 0.0f;
+  }
 
-    // Create CUDA events for timing
-    cudaEvent_t start, stop;
-    cudaEventCreate(&start);
-    cudaEventCreate(&stop);
+  // Create a cuBLAS handle
+  cublasHandle_t handle;
+  cublasCreate(&handle);
 
-    // Timing variables
-    float total_time = 0.0f;
+  // Measure the average time taken by a single call to mmul in milliseconds using CUDA events
+  cudaEvent_t start_event, stop_event;
+  float total_time = 0.0f;
 
-    // Perform mmul and time n_tests iterations
-    for (int i = 0; i < n_tests; ++i) {
-        cudaEventRecord(start);
-        mmul(handle, A, B, C, n);
-        cudaEventRecord(stop);
-        cudaEventSynchronize(stop);
+  cudaEventCreate(&start_event);
+  cudaEventCreate(&stop_event);
 
-        float elapsed_time;
-        cudaEventElapsedTime(&elapsed_time, start, stop);
-        total_time += elapsed_time;
-    }
+  for (int i = 0; i < n_tests; i++) {
+    cudaEventRecord(start_event, 0);
+    mmul(handle, A, B, C, n);
+    cudaEventRecord(stop_event, 0);
+    cudaEventSynchronize(stop_event);
 
-    // Calculate the average time
-    float average_time = total_time / n_tests;
+    // Calculate the time taken for a single call to mmul in milliseconds
+    float time = 0.0f;
+    cudaEventElapsedTime(&time, start_event, stop_event);
 
-    // Print the result (average time in milliseconds)
-    std::cout << average_time << std::endl;
+    total_time += time;
+  }
 
-    // Clean up
-    cudaFree(A);
-    cudaFree(B);
-    cudaFree(C);
-    cublasDestroy(handle);
-    cudaEventDestroy(start);
-    cudaEventDestroy(stop);
+  // Calculate the average time taken for a single call to mmul in milliseconds
+  float average_time = total_time / n_tests;
 
-    return 0;
+  // Print the average time taken for a single call to mmul in milliseconds
+  cout << average_time << endl;
+
+  // Destroy the cuBLAS handle
+  cublasDestroy(handle);
+
+  // Delete the matrices A, B, and C
+  delete[] A;
+  delete[] B;
+  delete[] C;
+
+  return 0;
 }

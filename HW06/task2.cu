@@ -1,62 +1,66 @@
-#include <iostream>
-#include <cstdlib>
-#include <ctime>
-#include <cuda_runtime.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+#include <cuda.h>
+
 #include "scan.cuh"
 
-int main(int argc, char* argv[]) {
-    if (argc != 3) {
-        std::cerr << "Usage: " << argv[0] << " n threads_per_block" << std::endl;
-        return 1;
-    }
+__global__ void generate_random_floats(float* output, unsigned int n) {
+  // Each thread generates a random float number in the range [-1, 1] and stores it in the output array.
+  int thread_id = threadIdx.x + blockIdx.x * blockDim.x;
+  output[thread_id] = -1.0f + 2.0f * (float)rand() / (float)RAND_MAX;
+}
 
-    int n = std::atoi(argv[1]);
-    int threads_per_block = std::atoi(argv[2);
+int main(int argc, char** argv) {
+  // Check the number of command line arguments.
+  if (argc != 3) {
+    printf("Usage: ./task2 n threads_per_block\n");
+    return 1;
+  }
 
-    // Allocate managed memory for input and output arrays
-    float* input = nullptr;
-    float* output = nullptr;
-    cudaMallocManaged(&input, n * sizeof(float));
-    cudaMallocManaged(&output, n * sizeof(float));
+  // Get the length of the array from the first command line argument.
+  unsigned int n = atoi(argv[1]);
 
-    // Fill the input array with random float numbers in the range [-1, 1]
-    std::srand(static_cast<unsigned int>(std::time(nullptr)));
-    for (int i = 0; i < n; i++) {
-        input[i] = static_cast<float>(rand()) / RAND_MAX * 2 - 1;
-    }
+  // Get the number of threads per block from the second command line argument.
+  unsigned int threads_per_block = atoi(argv[2]);
 
-    // Create CUDA events for timing
-    cudaEvent_t start, stop;
-    cudaEventCreate(&start);
-    cudaEventCreate(&stop);
+  // Allocate managed memory for the input and output arrays.
+  float* input = nullptr;
+  float* output = nullptr;
+  cudaMallocManaged(&input, n * sizeof(float));
+  cudaMallocManaged(&output, n * sizeof(float));
 
-    // Record the start event
-    cudaEventRecord(start);
+  // Launch the kernel to generate random float numbers in the input array.
+  generate_random_floats<<<n / threads_per_block, threads_per_block>>>(input, n);
 
-    // Call the scan function to compute the inclusive scan
-    scan(input, output, n, threads_per_block);
-    cudaDeviceSynchronize();
+  // Start the CUDA event to measure the time taken to run the scan function.
+  cudaEvent_t start_event, stop_event;
+  cudaEventCreate(&start_event);
+  cudaEventCreate(&stop_event);
+  cudaEventRecord(start_event, 0);
 
-    // Record the stop event
-    cudaEventRecord(stop);
+  // Call the scan function to compute the inclusive scan of the input array.
+  scan(input, output, n, threads_per_block);
 
-    // Calculate the time taken in milliseconds
-    float milliseconds = 0;
-    cudaEventElapsedTime(&milliseconds, start, stop);
+  // Stop the CUDA event.
+  cudaEventRecord(stop_event, 0);
 
-    // Print the last element of the output array
-    std::cout << output[n - 1] << std::endl;
+  // Wait for the scan function to finish.
+  cudaEventSynchronize(stop_event);
 
-    // Print the time taken in milliseconds
-    std::cout << milliseconds << std::endl;
+  // Compute the time taken to run the scan function in milliseconds.
+  float scan_time_ms;
+  cudaEventElapsedTime(&scan_time_ms, start_event, stop_event);
 
-    // Free managed memory
-    cudaFree(input);
-    cudaFree(output);
+  // Print the last element of the output array.
+  printf("%f\n", output[n - 1]);
 
-    // Destroy CUDA events
-    cudaEventDestroy(start);
-    cudaEventDestroy(stop);
+  // Print the time taken to run the scan function in milliseconds.
+  printf("%f\n", scan_time_ms);
 
-    return 0;
+  // Free the managed memory allocated for the input and output arrays.
+  cudaFree(input);
+  cudaFree(output);
+
+  return 0;
 }
