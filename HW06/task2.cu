@@ -14,7 +14,6 @@ __global__ void generate_random_floats(float* output, unsigned int n) {
   output[thread_id] = -1.0f + 2.0f * curand_uniform(&rng_state);
 }
 
-
 int main(int argc, char** argv) {
   // Check the number of command line arguments.
   if (argc != 3) {
