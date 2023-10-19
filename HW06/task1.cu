@@ -21,21 +21,15 @@ int main(int argc, char** argv) {
   const float* B = new float[n * n];
   float* C = new float[n * n];
 
-  srand(time(NULL));
-  for (int i = 0; i < n * n; i++) {
-    A[i] = -1.0f + (2.0f * rand()) / RAND_MAX;
-    B[i] = -1.0f + (2.0f * rand()) / RAND_MAX;
-    C[i] = 0.0f;
+  std::random_device rd;
+  std::mt19937 gen(rd());
+  std::uniform_real_distribution<float> dis(0.0, 1.0);
+
+  for (int i = 0; i < n * n; ++i) {
+      A[i] = dis(gen);
+      B[i] = dis(gen);
+      C[i] = dis(gen);
   }
-
-  // Create temporary copies of the A and B matrices
-  float* A_temp = new float[n * n];
-  float* B_temp = new float[n * n];
-
-  // Copy the values of the A and B matrices to the temporary copies
-  memcpy(A_temp, A, sizeof(float) * n * n);
-  memcpy(B_temp, B, sizeof(float) * n * n);
-
   // Create a cuBLAS handle
   cublasHandle_t handle;
   cublasCreate(&handle);
@@ -49,7 +43,7 @@ int main(int argc, char** argv) {
 
   for (int i = 0; i < n_tests; i++) {
     cudaEventRecord(start_event, 0);
-    mmul(handle, A_temp, B_temp, C, n);
+    mmul(handle, A, B, C, n);
     cudaEventRecord(stop_event, 0);
     cudaEventSynchronize(stop_event);
 
@@ -69,12 +63,10 @@ int main(int argc, char** argv) {
   // Destroy the cuBLAS handle
   cublasDestroy(handle);
 
-  // Delete the matrices A, B, C, A_temp, and B_temp
+  // Delete the matrices A, B, and C
   delete[] A;
   delete[] B;
   delete[] C;
-  delete[] A_temp;
-  delete[] B_temp;
 
   return 0;
 }
