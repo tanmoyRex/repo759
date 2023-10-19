@@ -11,8 +11,8 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    int n = std::atoi(argv[1);
-    int n_tests = std::atoi(argv[2);
+    int n = std::atoi(argv[1]);
+    int n_tests = std::atoi(argv[2]);
 
     // Allocate memory for matrices A, B, and C in managed memory
     float* A, * B, * C;
