@@ -11,7 +11,7 @@ int main(int argc, char* argv[]) {
     }
 
     int n = std::atoi(argv[1]);
-    int threads_per_block = std::atoi(argv[2);
+    int threads_per_block = std::atoi(argv[2]);
 
     // Allocate managed memory for input and output arrays
     float* input = nullptr;
