@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <time.h>
 #include <cuda.h>
-#include <curand.h>
+#include <curand_kernel.h>
 
 #include "scan.cuh"
 
