@@ -11,7 +11,7 @@ __global__ void generate_random_floats(float* output, unsigned int n) {
   // Each thread generates a random float number in the range [-1, 1] and stores it in the output array.
   int thread_id = threadIdx.x + blockIdx.x * blockDim.x;
   curandState_t rng_state;
-  curand_init(rng_state, thread_id);
+  curand_init(rng_state, 0, 0, thread_id);
   output[thread_id] = -1.0f + 2.0f * curand_uniform(&rng_state);
 }
 
