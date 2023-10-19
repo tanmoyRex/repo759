@@ -8,8 +8,11 @@
 __global__ void generate_random_floats(float* output, unsigned int n) {
   // Each thread generates a random float number in the range [-1, 1] and stores it in the output array.
   int thread_id = threadIdx.x + blockIdx.x * blockDim.x;
-  output[thread_id] = -1.0f + 2.0f * (float)rand() / (float)RAND_MAX;
+  curandState_t rng_state;
+  curand_init(rng_state, thread_id);
+  output[thread_id] = -1.0f + 2.0f * curand_uniform(&rng_state);
 }
+
 
 int main(int argc, char** argv) {
   // Check the number of command line arguments.
