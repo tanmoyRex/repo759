@@ -1,35 +1,28 @@
+// scan.cu
 #include "scan.cuh"
+#include <cuda_runtime.h>
+#include <device_launch_parameters.h>
 
-__global__ void hillis_steele(float* input, float* output, unsigned int n, unsigned int threads_per_block) {
-  // Each thread computes its own prefix sum.
-  unsigned int thread_index = blockIdx.x * blockDim.x + threadIdx.x;
-  unsigned int prefix_sum = 0;
-  for (unsigned int i = 0; i < thread_index; ++i) {
-    prefix_sum += input[i];
-  }
-
-  // Each thread writes its prefix sum to the output array.
-  output[thread_index] = prefix_sum;
-
-  // Each thread performs a parallel reduction on the output array.
-  unsigned int block_size = blockDim.x * threads_per_block;
-  for (unsigned int stride = block_size / 2; stride > 0; stride /= 2) {
-    if (thread_index < stride) {
-      output[thread_index] += output[thread_index + stride];
+// Hillis-Steele scan kernel
+__global__ void hillis_steele(float* data, int n, int offset) {
+    int idx = threadIdx.x + blockIdx.x * blockDim.x;
+    
+    if (idx >= offset && idx < n) {
+        data[idx] += data[idx - offset];
     }
-  }
 }
 
-__host__ void scan(const float* input, float* output, unsigned int n, unsigned int threads_per_block) {
-  // Allocate temporary memory for the intermediate results of the parallel reduction.
-  float* temp = cudaMallocManaged<float>(n);
+void scan(const float* input, float* output, unsigned int n, unsigned int threads_per_block) {
+    float *d_data;
+    cudaMalloc(&d_data, n * sizeof(float));
+    cudaMemcpy(d_data, input, n * sizeof(float), cudaMemcpyHostToDevice);
 
-  // Launch the hillis_steele kernel to compute the prefix sums of the input array.
-  hillis_steele<<<dim3(1, n / threads_per_block), dim3(threads_per_block)>>>(input, temp, n, threads_per_block);
+    for (int offset = 1; offset < n; offset <<= 1) {
+        int num_blocks = (n + threads_per_block - 1) / threads_per_block;
+        hillis_steele<<<num_blocks, threads_per_block>>>(d_data, n, offset);
+        cudaDeviceSynchronize();
+    }
 
-  // Launch the hillis_steele kernel again to perform the parallel reduction on the temporary array.
-  hillis_steele<<<dim3(1, n / threads_per_block), dim3(threads_per_block)>>>(temp, output, n, threads_per_block);
-
-  // Free the temporary memory.
-  cudaFree(temp);
+    cudaMemcpy(output, d_data, n * sizeof(float), cudaMemcpyDeviceToHost);
+    cudaFree(d_data);
 }

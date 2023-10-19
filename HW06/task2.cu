@@ -1,55 +1,62 @@
-
-#include <iostream>
-#include <cuda.h>
+// task2.cu
 #include "scan.cuh"
-#include <curand.h>
-#include <curand_kernel.h>
+#include <iostream>
+#include <ctime>
+#include <cuda_runtime.h>
 
+int main(int argc, char* argv[]) {
+    if (argc != 3) {
+        std::cerr << "Usage: " << argv[0] << " n threads_per_block" << std::endl;
+        return 1;
+    }
 
-int main(int argc, char** argv) {
-  // Check the number of command line arguments.
-  if (argc != 3) {
-    std::cerr << "Usage: " << argv[0] << " <n> <threads per block>" << std::endl;
-    return 1;
-  }
+    int n = std::atoi(argv[1]);
+    int threads_per_block = std::atoi(argv[2);
 
-  // Parse the command line arguments.
-  unsigned int n = std::stoi(argv[1]);
-  unsigned int threads_per_block = std::stoi(argv[2]);
+    float* input = new float[n];
+    float* output = new float[n];
 
-  // Allocate memory for the input and output arrays.
-  float* input = cudaMallocManaged<float>(n);
-  float* output = cudaMallocManaged<float>(n);
+    // Fill the input array with random numbers in the range [-1, 1]
+    for (int i = 0; i < n; i++) {
+        input[i] = static_cast<float>(rand()) / RAND_MAX * 2 - 1;
+    }
 
-  // Fill the input array with random float numbers in the range [-1, 1].
-  cudaMemset(input, 0, n * sizeof(float));
-  cudaMemcpyHtoD(input, input, n * sizeof(float));
+    // Allocate and transfer data to the GPU
+    float* d_input;
+    float* d_output;
+    cudaMalloc(&d_input, n * sizeof(float));
+    cudaMalloc(&d_output, n * sizeof(float));
+    cudaMemcpy(d_input, input, n * sizeof(float), cudaMemcpyHostToDevice);
 
-  // Start the CUDA timer.
-  cudaEvent_t start_event, stop_event;
-  cudaEventCreate(&start_event);
-  cudaEventRecord(start_event);
+    // Start timing
+    cudaEvent_t start, stop;
+    cudaEventCreate(&start);
+    cudaEventCreate(&stop);
+    cudaEventRecord(start);
 
-  // Call the scan function to compute the inclusive scan of the input array.
-  scan(input, output, n, threads_per_block);
+    // Call the scan function
+    scan(d_input, d_output, n, threads_per_block);
 
-  // Stop the CUDA timer.
-  cudaEventRecord(stop_event);
-  cudaEventSynchronize(stop_event);
+    // Stop timing
+    cudaEventRecord(stop);
+    cudaEventSynchronize(stop);
+    float milliseconds = 0;
+    cudaEventElapsedTime(&milliseconds, start, stop);
 
-  // Get the time elapsed in milliseconds.
-  float elapsed_time_ms;
-  cudaEventElapsedTime(&elapsed_time_ms, start_event, stop_event);
+    // Copy the result back to the host
+    cudaMemcpy(output, d_output, n * sizeof(float), cudaMemcpyDeviceToHost);
 
-  // Print the last element of the output array.
-  std::cout << output[n - 1] << std::endl;
+    // Print the last element of the array containing the output
+    std::cout << output[n - 1] << std::endl;
 
-  // Print the time taken to run the full scan function in milliseconds.
-  std::cout << elapsed_time_ms << std::endl;
+    // Print the time taken to run the scan function in milliseconds
+    std::cout << milliseconds << std::endl;
 
-  // Free the memory allocated for the input and output arrays.
-  cudaFree(input);
-  cudaFree(output);
+    // Clean up
+    delete[] input;
+    delete[] output;
+    cudaFree(d_input);
+    cudaFree(d_output);
 
-  return 0;
+    return 0;
 }
