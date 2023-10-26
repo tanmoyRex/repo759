@@ -3,10 +3,11 @@ import matplotlib.pyplot as plt
 
 
 ####### Time form C
-npow = range(5,20)
+npow = range(5,21)
 n = np.power(2,npow)
 task2_output = np.loadtxt("task2_output.txt")
 sumArrTime1 = []
+
 
 for i in range(len(n)):
     ii = i*3+2

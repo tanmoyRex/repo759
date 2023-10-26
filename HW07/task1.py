@@ -4,13 +4,14 @@ import matplotlib.pyplot as plt
 
 ####### Time form C
 ##My Data
-npow = range(10,20)
+npow = range(10,21)
 n = np.power(2,npow)
 task1_thrust_output = np.loadtxt("task1_thrust_output.txt")
 
 task1_cub_output = np.loadtxt("task1_cub_output.txt")
 sumArrTime1 = []
 sumArrTime2 = []
+
 
 for i in range(len(n)):
     ii = i*2+1
@@ -39,7 +40,9 @@ plt.plot(n,sumArrTime2,"-or",label = "HW07-task1_cub_output")
 plt.plot(reduce4_256threads_x,reduce4_256threads_y,"-*m",label = "HW05-reduce4_256threads")
 plt.plot(reduce4_1024threads_x,reduce4_1024threads_y,"-*c",label = "HW05-reduce4_1024threads")
 
-plt.xscale("log", base=2) 
+plt.xscale("log", base=2)
+#plt.xlim([2**10, 2**20]) 
+#plt.ylim([0, 0.5]) 
 
 plt.xlabel("n")
 plt.ylabel("t (ms)")
