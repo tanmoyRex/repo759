@@ -15,4 +15,4 @@ module load nvidia/cuda/11.8.0 gcc/.11.3.0_cuda
 g++ task3.cpp -Wall -O3 -std=c++17 -o task3 -fopenmp
 
 # Run Task3
-./task3
+./task3 >> task3_output.txt

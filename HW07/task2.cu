@@ -31,6 +31,12 @@ int main(int argc, char* argv[]) {
     thrust::device_vector<int> values;
     thrust::device_vector<int> counts;
 
+    values.resize(500); // Maximum possible unique values
+    counts.resize(500); // Corresponding counts
+
+    thrust::fill(values.begin(), values.end(), 0);
+    thrust::fill(counts.begin(), counts.end(), 1);
+
     // Timing variables
     cudaEvent_t start, stop;
     cudaEventCreate(&start);
