@@ -2,12 +2,9 @@
 #include <thrust/host_vector.h>
 #include <thrust/device_vector.h>
 #include <thrust/generate.h>
-#include <thrust/sort.h>
 #include <thrust/functional.h>
-#include <thrust/iterator/counting_iterator.h>
 #include <thrust/copy.h>
 #include <thrust/execution_policy.h>
-#include <thrust/sequence.h>
 #include <thrust/for_each.h>
 
 #include "count.cuh"
@@ -31,12 +28,6 @@ int main(int argc, char* argv[]) {
     thrust::device_vector<int> values;
     thrust::device_vector<int> counts;
 
-    values.resize(500); // Maximum possible unique values
-    counts.resize(500); // Corresponding counts
-
-    thrust::fill(values.begin(), values.end(), 0);
-    thrust::fill(counts.begin(), counts.end(), 1);
-
     // Timing variables
     cudaEvent_t start, stop;
     cudaEventCreate(&start);
@@ -55,13 +46,13 @@ int main(int argc, char* argv[]) {
     // Print the last elements of values and counts
     int last_value = values.back();
     int last_count = counts.back();
-    std::cout << last_value << std::endl;
-    std::cout << last_count << std::endl;
+    std::cout << "Last Value: " << last_value << std::endl;
+    std::cout << "Last Count: " << last_count << std::endl;
 
     // Calculate and print the time taken in milliseconds
     float milliseconds = 0;
     cudaEventElapsedTime(&milliseconds, start, stop);
-    std::cout << milliseconds << std::endl;
+    std::cout << "Time Taken: " << milliseconds << " ms" << std::endl;
 
     // Clean up events
     cudaEventDestroy(start);
