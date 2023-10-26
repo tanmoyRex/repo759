@@ -17,9 +17,9 @@ int main(int argc, char* argv[]) {
 
     int n = std::stoi(argv[1]);
 
-    // Create a host vector filled with random integers in the range [0, 500]
+    // Create a host vector filled with random integers in the range [0, 9999999]
     thrust::host_vector<int> h_in(n);
-    thrust::generate(h_in.begin(), h_in.end(), []() { return rand() % 501; });
+    thrust::generate(h_in.begin(), h_in.end(), []() { return rand() % 9999999; });
 
     // Copy the host vector to a device vector
     thrust::device_vector<int> d_in = h_in;
@@ -46,13 +46,13 @@ int main(int argc, char* argv[]) {
     // Print the last elements of values and counts
     int last_value = values.back();
     int last_count = counts.back();
-    std::cout << "Last Value: " << last_value << std::endl;
-    std::cout << "Last Count: " << last_count << std::endl;
+    std::cout << last_value << std::endl;
+    std::cout << last_count << std::endl;
 
     // Calculate and print the time taken in milliseconds
     float milliseconds = 0;
     cudaEventElapsedTime(&milliseconds, start, stop);
-    std::cout << "Time Taken: " << milliseconds << " ms" << std::endl;
+    std::cout << milliseconds << std::endl;
 
     // Clean up events
     cudaEventDestroy(start);
