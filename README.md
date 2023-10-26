@@ -47,7 +47,10 @@ folder/directory:
 ### Git Clone to Euler
 >> git clone https://git.doit.wisc.edu/MHASSAN22/repo759.git
 
-
+## Git Force pull
+ >> git reset --hard
+ >> git clean -fd
+ >> git pull
 
 ## License
 Probably will end up in MIT lisence.

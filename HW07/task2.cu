@@ -4,7 +4,7 @@
 #include <thrust/generate.h>
 #include <thrust/sort.h>
 #include <thrust/functional.h>
-#include <thrust/iterator/counting_iterator>
+#include <thrust/iterator/counting_iterator.h>
 #include <thrust/copy.h>
 #include <thrust/execution_policy.h>
 #include <thrust/sequence.h>
@@ -49,13 +49,13 @@ int main(int argc, char* argv[]) {
     // Print the last elements of values and counts
     int last_value = values.back();
     int last_count = counts.back();
-    std::cout << "Last Value: " << last_value << std::endl;
-    std::cout << "Last Count: " << last_count << std::endl;
+    std::cout << last_value << std::endl;
+    std::cout << last_count << std::endl;
 
     // Calculate and print the time taken in milliseconds
     float milliseconds = 0;
     cudaEventElapsedTime(&milliseconds, start, stop);
-    std::cout << "Time Taken: " << milliseconds << " ms" << std::endl;
+    std::cout << milliseconds << std::endl;
 
     // Clean up events
     cudaEventDestroy(start);
