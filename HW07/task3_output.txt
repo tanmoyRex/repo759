@@ -1,0 +1,13 @@
+Number of threads: 4
+I am thread No. 2
+I am thread No. 0
+I am thread No. 3
+I am thread No. 1
+5!=120
+1!=1
+2!=2
+3!=6
+7!=5040
+8!=40320
+4!=24
+6!=720

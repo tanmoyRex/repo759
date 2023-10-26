@@ -17,9 +17,9 @@ int main(int argc, char* argv[]) {
 
     int n = std::stoi(argv[1]);
 
-    // Create a host vector filled with random integers in the range [0, 9999999]
+    // Create a host vector filled with random integers in the range [0, 500]
     thrust::host_vector<int> h_in(n);
-    thrust::generate(h_in.begin(), h_in.end(), []() { return rand() % 9999999; });
+    thrust::generate(h_in.begin(), h_in.end(), []() { return rand() % 500; });
 
     // Copy the host vector to a device vector
     thrust::device_vector<int> d_in = h_in;
