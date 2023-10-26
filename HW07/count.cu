@@ -2,7 +2,7 @@
 #include <thrust/sort.h>
 #include <thrust/reduce.h>
 #include <thrust/device_ptr.h>
-#include <thrust/iterator/counting_iterator>
+#include <thrust/iterator/counting_iterator.h>
 
 void count(const thrust::device_vector<int>& d_in,
            thrust::device_vector<int>& values,
