@@ -53,7 +53,7 @@ folder/directory:
  >> git pull
 
 ## License
-Probably will end up in MIT lisence.
+BSD 3-Clause License.
 
 ## Project status
 Ongoing
