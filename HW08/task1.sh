@@ -20,6 +20,9 @@ g++ task1.cpp matmul.cpp -Wall -O3 -std=c++17 -o task1 -fopenmp
 n = 1024
 for exp in {1..20}; do
     t=$exp
+    
+    echo $n
+    echo $t
 
     # Run task1
     ./task1 $n $t >> task1_output.txt
