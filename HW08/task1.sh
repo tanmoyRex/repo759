@@ -19,7 +19,7 @@ g++ task1.cpp matmul.cpp -Wall -O3 -std=c++17 -o task1 -fopenmp
 
 for exp in {1..20}; do
     t=$exp
-    n = 1024
+    n=(1024)
     
     echo $n
     echo $t
