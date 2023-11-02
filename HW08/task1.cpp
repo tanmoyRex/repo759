@@ -19,7 +19,7 @@ int main(int argc, char* argv[]) {
     }
 
     // Seed the random number generator
-    std::srand(static_cast<unsigned int>(std::time(nullptr));
+    std::srand(static_cast<unsigned int>(std::time(nullptr)));
 
     // Create and fill matrices A and B with random float values
     float* A = new float[n * n];
