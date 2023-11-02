@@ -19,7 +19,7 @@ g++ task3.cpp msort.cpp -Wall -O3 -std=c++17 -o task3 -fopenmp
 
 # Run Task3
 
-n = 10**6
+n=(10**6)
 
 # Run Task3_ts
 t = 8

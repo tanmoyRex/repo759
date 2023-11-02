@@ -17,7 +17,7 @@ g++ task2.cpp convolution.cpp -Wall -O3 -std=c++17 -o task2 -fopenmp
 
 # Run Task2
 
-n = 1024
+n=(1024)
 for exp in {1..20}; do
     t=$exp
 
