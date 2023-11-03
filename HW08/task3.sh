@@ -23,7 +23,7 @@ n=$((10**6))
 
 # Run Task3_ts
 t=(8)
-for exp in {1..20}; do
+for exp in {1..10}; do
     ts=$((2 ** exp))
 
     # Run task3
