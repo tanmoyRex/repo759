@@ -1,7 +1,7 @@
 #!/usr/bin/env zsh
-#SBATCH --job-name=task3_job
-#SBATCH --output=task3_output.log
-#SBATCH --error=task3_error.txt
+#SBATCH --job-name=task3_ts_job
+#SBATCH --output=task3_ts_output.log
+#SBATCH --error=task3_ts_error.txt
 #SBATCH --partition=instruction
 
 #SBATCH --cpus-per-task=20
@@ -19,7 +19,7 @@ g++ task3.cpp msort.cpp -Wall -O3 -std=c++17 -o task3 -fopenmp
 
 # Run Task3
 
-n=(10**6)
+n=$((10**6))
 
 # Run Task3_ts
 t=(8)
@@ -28,16 +28,5 @@ for exp in {1..20}; do
 
     # Run task3
     ./task3 $n $t $ts >> task3_ts_output.txt
-    
-done
-
-
-# Run Task3_ts
-ts=(2**10)
-for exp in {1..20}; do
-    t=$exp
-
-    # Run task3
-    ./task3 $n $t $ts >> task3_t_output.txt
     
 done
