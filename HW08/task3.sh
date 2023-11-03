@@ -22,7 +22,7 @@ g++ task3.cpp msort.cpp -Wall -O3 -std=c++17 -o task3 -fopenmp
 n=(10**6)
 
 # Run Task3_ts
-t = 8
+t=(8)
 for exp in {1..20}; do
     ts=$((2 ** exp))
 
@@ -33,7 +33,7 @@ done
 
 
 # Run Task3_ts
-ts = 2**10
+ts=(2**10)
 for exp in {1..20}; do
     t=$exp
 
