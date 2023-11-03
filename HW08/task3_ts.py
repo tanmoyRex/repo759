@@ -8,22 +8,24 @@ ts = np.power(2,npow)
 t = range(1,21)
 
 
-task1_output = np.loadtxt("task1_output.txt")
+task3_ts_output = np.loadtxt("task3_ts_output.txt")
 sumArrTime1 = []
 
 
-for i in range(len(t)):
+for i in range(len(ts)):
     ii = i*3+2
-    sumArrTime1.append(task1_output[ii])
+    sumArrTime1.append(task3_ts_output[ii])
+
+
    
 ## Plot
 fig = plt.figure()
-plt.plot(t,sumArrTime1,"-ob",label = "task1_output")
-#plt.xscale("log", base=2) 
+plt.plot(ts,sumArrTime1,"-ob",label = "task3_ts_output")
+plt.xscale("log", base=2) 
 
-plt.xlabel("t")
+plt.xlabel("ts")
 plt.ylabel("time taken (ms)")
-plt.title(r"task1 output")
-plt.legend(loc ="upper left")
-plt.show()
-#plt.savefig('task2.pdf', dpi=2400)
+plt.title(r"task3_ts output")
+plt.legend(loc ="upper right")
+#plt.show()
+plt.savefig('task3_ts.pdf', dpi=2400)
