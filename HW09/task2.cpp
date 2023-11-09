@@ -4,6 +4,11 @@
 #include <chrono>
 #include "montecarlo.h"
 
+#include <stdio.h>
+#include <math.h>
+#include <errno.h>
+#include <fenv.h>
+
 int main(int argc, char *argv[]) {
     if (argc != 3) {
         std::cerr << "Usage: " << argv[0] << " n t" << std::endl;
