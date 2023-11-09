@@ -4,15 +4,7 @@
 #include <random>
 #include <chrono>
 #include <omp.h>
-
-// Function to calculate the distance
-float calculate_distance(std::vector<float>& arr, int start, int end, float center) {
-    float distance = 0.0;
-    for (int i = start; i < end; i++) {
-        distance += std::abs(arr[i] - center);
-    }
-    return distance;
-}
+#include "cluster.h"
 
 int main(int argc, char* argv[]) {
     // Parse command line arguments
@@ -25,7 +17,7 @@ int main(int argc, char* argv[]) {
 
     // Create and fill the array arr with random numbers
     std::vector<float> arr(n);
-    for (size_t i = 0; i < n; i++) {
+    for (int i = 0; i < n; i++) {
         arr[i] = distribution(generator);
     }
 
@@ -45,10 +37,7 @@ int main(int argc, char* argv[]) {
     auto start_time = std::chrono::high_resolution_clock::now();
 
     // Call the cluster function and save the output distances to the dists array
-    #pragma omp parallel for num_threads(t)
-    for (int i = 0; i < t; i++) {
-        dists[i] = calculate_distance(arr, i * n / t, (i + 1) * n / t, centers[i]);
-    }
+    cluster(n, t, arr.data(), centers.data(), dists.data());
 
     // End timing
     auto end_time = std::chrono::high_resolution_clock::now();

@@ -1,14 +1,11 @@
 #include "cluster.h"
 #include <cmath>
 #include <iostream>
-#include <stdio.h>
-#include <math.h>
-#include <errno.h>
-#include <fenv.h>
 
 // Define a struct with padding to avoid false sharing
 struct PaddedFloat {
-    alignas(std::hardware_destructive_interference_size) float value;
+    float value;
+    char padding[64]; // Assuming a cache line size of 64 bytes
 };
 
 void cluster(const size_t n, const size_t t, const float *arr,
