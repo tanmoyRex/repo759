@@ -22,7 +22,7 @@ for runnum in {1..10}; do
 
     for exp in {1..10}; do
         t=$exp 
-        # Run task1
+        # Run task2
         ./task2 $n $t >> task2_output_simd_${runnum}.txt
     done
 done
