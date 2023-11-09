@@ -25,7 +25,7 @@ int main(int argc, char *argv[]) {
     float *y = new float[n];
 
     // Seed the random number generator
-    std::srand(static_cast<unsigned>(std::time(nullptr));
+    std::srand(static_cast<unsigned>(std::time(nullptr)));
 
     for (size_t i = 0; i < n; i++) {
         x[i] = static_cast<float>(2.0 * radius * std::rand() / RAND_MAX - radius);
