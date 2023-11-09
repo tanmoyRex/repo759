@@ -1,43 +1,49 @@
 #include <iostream>
+#include <cstdlib>
+#include <ctime>
 #include <chrono>
-#include <random>
+#include <iomanip>
+#include <omp.h>
 #include "montecarlo.h"
 
 int main(int argc, char* argv[]) {
-    if (argc != 3) {
-        std::cerr << "Usage: " << argv[0] << " n t\n";
+    if(argc != 3) {
+        std::cout << "Usage: ./task2 n t" << std::endl;
         return 1;
     }
 
-    const size_t n = std::stoi(argv[1]);
-    const int t = std::stoi(argv[2]);
-    const float radius = 1.0f;
+    size_t n = std::stoi(argv[1]);
+    int t = std::stoi(argv[2]);
 
-    // Create and fill arrays x and y with random floats in the range [-radius, radius]
-    std::random_device rd;
-    std::mt19937 gen(rd());
-    std::uniform_real_distribution<float> dis(-radius, radius);
-
-    float* x = new float[n];
-    float* y = new float[n];
-
-    for (size_t i = 0; i < n; ++i) {
-        x[i] = dis(gen);
-        y[i] = dis(gen);
+    if(t < 1 || t > 20) {
+        std::cout << "Number of threads (t) must be in the range [1, 20]" << std::endl;
+        return 1;
     }
 
-    // Call the montecarlo function and measure the time taken
-    auto start_time = std::chrono::high_resolution_clock::now();
-    int incircle = montecarlo(n, x, y, radius);
-    auto end_time = std::chrono::high_resolution_clock::now();
-    auto duration_ms = std::chrono::duration_cast<std::chrono::microseconds>(end_time - start_time).count() / 1000.0;
+    omp_set_num_threads(t);
 
-    // Print the estimated value of pi and the time taken
-    double pi = 4.0 * incircle / n;
-    std::cout << pi << '\n';
-    std::cout << duration_ms << '\n';
+    float *x = new float[n];
+    float *y = new float[n];
+    float r = 1.0;
 
-    // Clean up
+    srand((unsigned) time(NULL));
+
+    for(size_t i = 0; i < n; i++) {
+        x[i] = static_cast <float> (rand()) / static_cast <float> (RAND_MAX/(2*r)) - r;
+        y[i] = static_cast <float> (rand()) / static_cast <float> (RAND_MAX/(2*r)) - r;
+    }
+
+    auto start = std::chrono::high_resolution_clock::now();
+    int incircle_pi = montecarlo(n, x, y, r);
+    auto end = std::chrono::high_resolution_clock::now();
+
+    float pi_estimate = incircle_pi;
+
+    std::chrono::duration<double, std::milli> elapsed = end - start;
+
+    std::cout << std::fixed << std::setprecision(4) << pi_estimate << std::endl;
+    std::cout << elapsed.count() << std::endl;
+
     delete[] x;
     delete[] y;
 

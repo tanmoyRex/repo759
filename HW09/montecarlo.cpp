@@ -7,12 +7,11 @@ int montecarlo(const size_t n, const float *x, const float *y, const float radiu
 
     #pragma omp parallel for reduction(+:incircle)
     for (size_t i = 0; i < n; ++i) {
-        float x_coord = x[i];
-        float y_coord = y[i];
-        if (std::sqrt(x_coord * x_coord + y_coord * y_coord) <= radius) {
+        float dist = sqrt(x[i] * x[i] + y[i] * y[i]);
+        if (dist <= radius) {
             incircle++;
         }
     }
 
-    return incircle;
+    return 4.0 * incircle / n;
 }
