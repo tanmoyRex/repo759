@@ -1,6 +1,10 @@
 #include "cluster.h"
 #include <cmath>
 #include <iostream>
+#include <stdio.h>
+#include <math.h>
+#include <errno.h>
+#include <fenv.h>
 
 // Define a struct with padding to avoid false sharing
 struct PaddedFloat {
