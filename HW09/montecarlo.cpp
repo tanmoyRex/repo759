@@ -7,9 +7,7 @@
 
 int montecarlo(const size_t n, const float *x, const float *y, const float radius) {
     int incircle = 0;
-    // #pragma omp parallel for simd reduction(+:incircle)
 
-    #pragma omp simd
     for (size_t i = 0; i < n; i++) {
         float x_coord = x[i];
         float y_coord = y[i];
