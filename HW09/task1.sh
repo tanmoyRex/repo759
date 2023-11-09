@@ -17,9 +17,9 @@ g++ task1.cpp cluster.cpp -Wall -O3 -std=c++17 -o task1 -fopenmp
 
 # Run Task1
 n=(5040000)
-runnum=(15)
+#runnum=(15)
 
-#for runnum in {1..10}; do
+for runnum in {1..10}; do
 
     for exp in {1..10}; do
         t=$exp
@@ -28,4 +28,4 @@ runnum=(15)
         ./task1 $n $t >> task1_output_${runnum}.txt
     
     done
-#done
+done
