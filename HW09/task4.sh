@@ -14,7 +14,7 @@
 module load nvidia/cuda/11.8.0 gcc/.11.3.0_cuda
 
 # Compile the CUDA program
-clang++ -O3 -fopenmp -fopenmp-targets=nvptx64-nvidia-cuda -Xopenmp-target=nvptx64-nvidia-cuda --offload-arch=sm 61 -march=native -o task4 convolve.cpp task4.cpp
+clang++ -O3 -fopenmp -fopenmp-targets=nvptx64-nvidia-cuda -Xopenmp-target=nvptx64-nvidia-cuda --offload-arch=sm_61 -march=native -o task4 convolve.cpp task4.cpp
 
 # Run Task1
 # Run task4 for different values of n
