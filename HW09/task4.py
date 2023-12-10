@@ -34,5 +34,15 @@ plt.xlabel("n")
 plt.ylabel("t (ms)")
 plt.title(r"task4_output")
 plt.legend(loc ="upper left")
+# make the plot look more professional and scientific
+plt.tick_params(direction='in', top=True, right=True)
+plt.grid(True, which='both', linestyle='--')
+plt.tight_layout()
+# change font style and size
+plt.rcParams["font.family"] = "Times New Roman"
+plt.rcParams["font.size"] = 14
+#show value at each data point 
+for i in range(len(n)):
+    plt.text(n[i], sumArrTime1[i], str(sumArrTime1[i]))
 plt.show()
-#plt.savefig('task1.pdf', dpi=2400)
+#plt.savefig('task4.pdf', dpi=2400)
