@@ -1,7 +1,7 @@
 all: pure mpi openmp hybrid
 
 pure:
-    g++ main1.cpp md5_unroll1.cpp util1.cpp -Wall -O3 -std=c++17 -o md5craker1 -fopenmp
+    g++ main1.cpp md5_unroll1.cpp util1.cpp -Wall -O3 -o md5craker1 -fopenmp
 mpi:
     mpicxx -fopenmp mainMPI1.cpp md5_unroll1.cpp util1.cpp -o md5craker_mpi1 -O3
 openmp:
