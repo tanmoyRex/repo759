@@ -10,3 +10,5 @@ hybrid:
     mpicxx -fopenmp mainHybrid1.cpp md5_unroll1.cpp util1.cpp  -o md5craker_hybrid1 -O3
 clean:
     rm md5craker1 md5craker_omp1 md5craker_mpi1 md5craker_hybrid1 *.out *.err
+
+#Fixed for errors by Mahmudul Hassan
