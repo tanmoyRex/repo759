@@ -15,7 +15,7 @@ using namespace chrono;
 
 // Define constants
 const int CHARSET_LENGTH = 62; // Uppercase, lowercase, digits
-const int PASSWORD_LEN = 8; // Adjust this as needed
+const int PASSWORD_LEN = 8;     // Adjust this as needed
 
 // Generate character set
 vector<char> generate_charset() {

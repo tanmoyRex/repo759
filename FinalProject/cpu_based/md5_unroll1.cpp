@@ -5,35 +5,35 @@
 inline uint32_t F(uint32_t x, uint32_t y, uint32_t z) {
   return z ^ (x & (y ^ z));
 }
- 
+
 inline uint32_t G(uint32_t x, uint32_t y, uint32_t z) {
   return y ^ (z & (x ^ y));
 }
- 
+
 inline uint32_t H(uint32_t x, uint32_t y, uint32_t z) {
   return x ^ y ^ z;
 }
- 
+
 inline uint32_t I(uint32_t x, uint32_t y, uint32_t z) {
   return y ^ (x | ~z);
 }
- 
+
 inline uint32_t rotate_left(uint32_t x, int n) {
   return (x << n) | (x >> (32 - n));
 }
- 
+
 inline void FF(uint32_t &a, uint32_t b, uint32_t c, uint32_t d, uint32_t x, uint32_t shift, uint32_t ac) {
   a = b + rotate_left(a + F(b, c, d) + x + ac, shift);
 }
- 
+
 inline void GG(uint32_t &a, uint32_t b, uint32_t c, uint32_t d, uint32_t x, uint32_t shift, uint32_t ac) {
   a = b + rotate_left(a + G(b, c, d) + x + ac, shift);
 }
- 
+
 inline void HH(uint32_t &a, uint32_t b, uint32_t c, uint32_t d, uint32_t x, uint32_t shift, uint32_t ac) {
   a = b + rotate_left(a + H(b, c, d) + x + ac, shift);
 }
- 
+
 inline void II(uint32_t &a, uint32_t b, uint32_t c, uint32_t d, uint32_t x, uint32_t shift, uint32_t ac) {
   a = b + rotate_left(a + I(b, c, d) + x + ac, shift);
 }
@@ -57,12 +57,12 @@ MD5::MD5(const std::string &text) : done(false) {
   if (!done) {
     int padLen;
     unsigned char bits[8];
-    encode(bits, count, 8);
+    encode(bits, count); // Use the overloaded version
 
     // pad to 56 mod 64
     int idx = count[0] >> 3;
     padLen = (idx < 56) ? (56 - idx) : (120 - idx);
-    
+
     pipeline(padding, padLen);
     pipeline(bits, 8);
 
@@ -73,26 +73,30 @@ MD5::MD5(const std::string &text) : done(false) {
   }
 }
 
-void MD5::padding(unsigned int output[], const unsigned char input[], int len)
-{
+void MD5::padding(unsigned int output[], const unsigned char input[], int len) {
   for (unsigned int i = 0, j = 0; j < (unsigned int)len; i++, j += 4)
-    output[i] = ((unsigned int)input[j]) | (((unsigned int)input[j+1]) << 8) |
-      (((unsigned int)input[j+2]) << 16) | (((unsigned int)input[j+3]) << 24);
+    output[i] = ((unsigned int)input[j]) | (((unsigned int)input[j + 1]) << 8) |
+      (((unsigned int)input[j + 2]) << 16) | (((unsigned int)input[j + 3]) << 24);
 }
 
 // encode input into little endian
-void MD5::encode(unsigned char output[], const unsigned int input[], int len)
-{
+void MD5::encode(unsigned char output[], const unsigned int input[], int len) {
   for (int i = 0, j = 0; j < len; i++, j += 4) {
     output[j] = input[i] & 0xff;
-    output[j+1] = (input[i] >> 8) & 0xff;
-    output[j+2] = (input[i] >> 16) & 0xff;
-    output[j+3] = (input[i] >> 24) & 0xff;
+    output[j + 1] = (input[i] >> 8) & 0xff;
+    output[j + 2] = (input[i] >> 16) & 0xff;
+    output[j + 3] = (input[i] >> 24) & 0xff;
   }
 }
 
-void MD5::processBlock(const unsigned char block[64])
-{
+// Overloaded version for 8-byte array
+void MD5::encode(unsigned char output[], const unsigned char input[8]) {
+  for (int i = 0; i < 8; i++) {
+    output[i] = input[i];
+  }
+}
+
+void MD5::processBlock(const unsigned char block[64]) {
   unsigned int a = state[0], b = state[1], c = state[2], d = state[3], x[16];
 
   // first pad the block to a multiple of 512 bits
@@ -192,72 +196,68 @@ void MD5::processBlock(const unsigned char block[64])
   state[3] += d;
 }
 
-// MD5 block pipeline operation, can deal with arbitray length of msg
-void MD5::pipeline(const unsigned char input[], int length)
-{
+// MD5 block pipeline operation, can deal with arbitrary length of msg
+void MD5::pipeline(const unsigned char input[], int length) {
   int i = 0;
   int idx = (count[0] >> 3);
   // According to Chandler Carruth's benchmarks at CppCon 2015,
   // the fastest modulo operator
-  idx = (idx >= 64 ? idx % 64 : idx); 
- 
+  idx = (idx >= 64 ? idx % 64 : idx);
+
   // get number of bits
   count[0] += (length << 3);
   if (count[0] < ((unsigned int)length << 3))
     count[1]++;
   count[1] += (length >> 29);
- 
+
   // get number of bytes for filling buffer
   int front = 64 - idx;
- 
-  // process all the blocks, chunksize: 64
-  if (length >= front){
+
+  // process all the blocks, chunk size: 64
+  if (length >= front) {
     memcpy(&buffer[idx], input, front);
     processBlock(buffer);
- 
+
     for (i = front; i + 64 <= length; i += 64)
       processBlock(&input[i]);
- 
+
     idx = 0;
   }
- 
+
   // remain input
-  memcpy(&buffer[idx], &input[i], length-i);
+  memcpy(&buffer[idx], &input[i], length - i);
 }
- 
+
 // function overloading for both signed & unsigned char input
-void MD5::pipeline(const char input[], int length)
-{
-  pipeline((const unsigned char*)input, length);
+void MD5::pipeline(const char input[], int length) {
+  pipeline((const unsigned char *)input, length);
 }
- 
+
 /**
  * return hex of digest with string
  */
-std::string MD5::hex2String() const
-{
+std::string MD5::hex2String() const {
   if (!done)
     return "";
- 
+
   // initialize a c-string style buffer and initialize to 0
   char buf[33];
   memset(buf, '0', sizeof(buf));
 
-  for (int i=0; i<16; i++) {
+  for (int i = 0; i < 16; i++) {
     // parse with hex here
-    sprintf(buf + i*2, "%02x", digest[i]);
+    sprintf(buf + i * 2, "%02x", digest[i]);
   }
- 
+
   return std::string(buf);
 }
- 
+
 /**
- * a helper function to convenienty get the md5 hash result
+ * a helper function to conveniently get the md5 hash result
  *
- * will instantiate a instance of MD5 class, and return the hash
+ * will instantiate an instance of MD5 class, and return the hash
  */
-std::string md5(const std::string str)
-{
+std::string md5(const std::string str) {
   MD5 md5 = MD5(str);
   return md5.hex2String();
 }
