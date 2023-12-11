@@ -6,7 +6,7 @@
 #include <string>
 #include <vector>
 #include <cmath>
-
+#include <openssl/md5.h>
 
 // Include custom libraries if any
 #include "md51.h"
@@ -58,8 +58,15 @@ void md5_crack(const string& hash, const string& charset) {
 }
 
 // You can replace the following md5 function with your actual implementation
+
+
 string md5(const string& str) {
-    // Your MD5 implementation goes here
-    // ...
-    return ""; // Placeholder return value
+  unsigned char digest[MD5_DIGEST_LENGTH];
+  MD5((unsigned char*)str.c_str(), str.size(), (unsigned char*)&digest);    
+
+  char mdString[33];
+  for(int i = 0; i < 16; i++)
+     sprintf(&mdString[i*2], "%02x", (unsigned int)digest[i]);
+
+  return string(mdString);
 }
