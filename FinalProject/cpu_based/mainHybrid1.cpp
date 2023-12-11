@@ -114,10 +114,9 @@ int main(int argc, char* argv[]) {
   transform(algorithm.begin(), algorithm.end(), algorithm.begin(), ::toupper);
 
   if (algorithm != "MD5") {
-    cout
-"Unsupported algorithm: " << algorithm << endl;
-return 1;
-}
+    cout << "\nUnsupported algorithm: " << algorithm << endl;
+    return 1;
+  }
 
 string hash(argv[2]);
 string filename = argc == 4 ? argv[3] : "";

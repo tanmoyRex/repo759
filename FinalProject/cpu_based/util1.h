@@ -8,7 +8,7 @@ constexpr char CONST_CHARSET[] = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRST
 constexpr int CONST_CHARSET_LENGTH = sizeof(CONST_CHARSET) - 1;
 
 // variable
-extern std::array<char, CONST_CHARSET_LENGTH> alphabet;
+constexpr std::array<char, CONST_CHARSET_LENGTH> alphabet = CONST_CHARSET;
 
 // function
 void showHelper();

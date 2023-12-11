@@ -15,7 +15,8 @@ public:
 private:
   void processBlock(const std::array<unsigned char, 64>& block);
   static void padding(std::vector<unsigned int>& output, const std::vector<unsigned char>& input, int len);
-  static void encode(std::vector<unsigned char>& output, const std::vector<unsigned int>& input); // Removed the 'len' parameter
+  static void encode(std::vector<unsigned char>& output, const std::vector<unsigned int>& input);
+
 
   bool done;
   std::array<unsigned int, 2> count;   // 64bit counter for the number of bits (lo, hi)

@@ -8,11 +8,10 @@ void showHelper() {
 
 std::string customToString(const long long val) { 
     std::ostringstream oss;
-    static const size_t size = alphabet.size();
     long long value = val;
     while (value) { 
-        oss << alphabet[value % size];
-        value /= size;
+        oss << alphabet[value % CONST_CHARSET_LENGTH];
+        value /= CONST_CHARSET_LENGTH;
     }
     return oss.str();
 }

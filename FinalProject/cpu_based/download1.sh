@@ -1,4 +1,10 @@
-#!/usr/bin/env zsh
+#!/bin/bash
+set -e
+
+# Check if wget and gzip are installed
+command -v wget >/dev/null 2>&1 || { echo >&2 "wget not installed. Aborting."; exit 1; }
+command -v gzip >/dev/null 2>&1 || { echo >&2 "gzip not installed. Aborting."; exit 1; }
+
 #SBATCH --job-name=Download1_cpu
 #SBATCH --output=Download1_cpu.out
 #SBATCH --error=Download1_cpu.err

@@ -5,6 +5,8 @@
 #include <math.h>
 #include <string>
 #include <vector>
+#include <cmath>
+
 
 // Include custom libraries if any
 #include "md51.h"
@@ -14,8 +16,8 @@ using namespace std;
 using namespace chrono;
 
 // Define constants
-const int CHARSET_LENGTH = 62; // Uppercase, lowercase, digits
-const int PASSWORD_LEN = 8;     // Adjust this as needed
+constexpr int CHARSET_LENGTH = 62;
+constexpr int PASSWORD_LEN = 8;
 
 // Generate character set
 vector<char> generate_charset() {
