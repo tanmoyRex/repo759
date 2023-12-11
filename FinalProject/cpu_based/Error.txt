@@ -1,49 +1,53 @@
-main1.cpp:18:11: error: redefinition of ‘const int PASSWORD_LEN’
-   18 | const int PASSWORD_LEN = 8;     // Adjust this as needed
-      |           ^~~~~~~~~~~~
-In file included from main1.cpp:11:
+In file included from main1.cpp:13:
+util1.h:11:61: error: conversion from ‘const char [63]’ to non-scalar type ‘const std::array<char, 62>’ requested
+   11 | constexpr std::array<char, CONST_CHARSET_LENGTH> alphabet = CONST_CHARSET;
+      |                                                             ^~~~~~~~~~~~~
+main1.cpp:20:15: error: redefinition of ‘constexpr const int PASSWORD_LEN’
+   20 | constexpr int PASSWORD_LEN = 8;
+      |               ^~~~~~~~~~~~
+In file included from main1.cpp:13:
 util1.h:6:15: note: ‘constexpr const int PASSWORD_LEN’ previously defined here
     6 | constexpr int PASSWORD_LEN = 5;
       |               ^~~~~~~~~~~~
 main1.cpp: In function ‘void md5_crack(std::string, std::string)’:
-main1.cpp:51:20: error: parse error in template argument list
-   51 |         duration = duration_cast<duration<double, std::milli>>(end - start);
+main1.cpp:53:20: error: parse error in template argument list
+   53 |         duration = duration_cast<duration<double, std::milli>>(end - start);
       |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-main1.cpp:51:63: error: no matching function for call to ‘duration_cast<<expression error> >(std::common_type<std::chrono::duration<long int, std::ratio<1, 1000000000> >, std::chrono::duration<long int, std::ratio<1, 1000000000> > >::type)’
-   51 |         duration = duration_cast<duration<double, std::milli>>(end - start);
+main1.cpp:53:63: error: no matching function for call to ‘duration_cast<<expression error> >(std::common_type<std::chrono::duration<long int, std::ratio<1, 1000000000> >, std::chrono::duration<long int, std::ratio<1, 1000000000> > >::type)’
+   53 |         duration = duration_cast<duration<double, std::milli>>(end - start);
       |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
 In file included from main1.cpp:2:
 /opt/apps/gcc/x86_64/11.3.0/include/c++/11.3.0/chrono:267:7: note: candidate: ‘template<class _ToDur, class _Rep, class _Period> constexpr std::chrono::__enable_if_is_duration<_ToDur> std::chrono::duration_cast(const std::chrono::duration<_Rep, _Period>&)’
   267 |       duration_cast(const duration<_Rep, _Period>& __d)
       |       ^~~~~~~~~~~~~
 /opt/apps/gcc/x86_64/11.3.0/include/c++/11.3.0/chrono:267:7: note:   template argument deduction/substitution failed:
-main1.cpp:51:63: error: template argument 1 is invalid
-   51 |         duration = duration_cast<duration<double, std::milli>>(end - start);
+main1.cpp:53:63: error: template argument 1 is invalid
+   53 |         duration = duration_cast<duration<double, std::milli>>(end - start);
       |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
-main1.cpp:66:40: error: too many arguments to function ‘std::string customToString(long long int)’
-   66 |       string candidate = customToString(i, charset);
+main1.cpp:68:40: error: too many arguments to function ‘std::string customToString(long long int)’
+   68 |       string candidate = customToString(i, charset);
       |                          ~~~~~~~~~~~~~~^~~~~~~~~~~~
-In file included from main1.cpp:11:
+In file included from main1.cpp:13:
 util1.h:15:13: note: declared here
    15 | std::string customToString(const long long val);
       |             ^~~~~~~~~~~~~~
-main1.cpp:70:20: error: parse error in template argument list
-   70 |         duration = duration_cast<duration<double, std::milli>>(end - start);
+main1.cpp:72:20: error: parse error in template argument list
+   72 |         duration = duration_cast<duration<double, std::milli>>(end - start);
       |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-main1.cpp:70:63: error: no matching function for call to ‘duration_cast<<expression error> >(std::common_type<std::chrono::duration<long int, std::ratio<1, 1000000000> >, std::chrono::duration<long int, std::ratio<1, 1000000000> > >::type)’
-   70 |         duration = duration_cast<duration<double, std::milli>>(end - start);
+main1.cpp:72:63: error: no matching function for call to ‘duration_cast<<expression error> >(std::common_type<std::chrono::duration<long int, std::ratio<1, 1000000000> >, std::chrono::duration<long int, std::ratio<1, 1000000000> > >::type)’
+   72 |         duration = duration_cast<duration<double, std::milli>>(end - start);
       |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
 In file included from main1.cpp:2:
 /opt/apps/gcc/x86_64/11.3.0/include/c++/11.3.0/chrono:267:7: note: candidate: ‘template<class _ToDur, class _Rep, class _Period> constexpr std::chrono::__enable_if_is_duration<_ToDur> std::chrono::duration_cast(const std::chrono::duration<_Rep, _Period>&)’
   267 |       duration_cast(const duration<_Rep, _Period>& __d)
       |       ^~~~~~~~~~~~~
 /opt/apps/gcc/x86_64/11.3.0/include/c++/11.3.0/chrono:267:7: note:   template argument deduction/substitution failed:
-main1.cpp:70:63: error: template argument 1 is invalid
-   70 |         duration = duration_cast<duration<double, std::milli>>(end - start);
+main1.cpp:72:63: error: template argument 1 is invalid
+   72 |         duration = duration_cast<duration<double, std::milli>>(end - start);
       |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
 main1.cpp: In function ‘int main(int, char**)’:
-main1.cpp:83:5: error: ‘show_helper’ was not declared in this scope; did you mean ‘showHelper’?
-   83 |     show_helper();
+main1.cpp:85:5: error: ‘show_helper’ was not declared in this scope; did you mean ‘showHelper’?
+   85 |     show_helper();
       |     ^~~~~~~~~~~
       |     showHelper
 md5_unroll1.cpp: In constructor ‘MD5::MD5(const string&)’:
@@ -54,14 +58,14 @@ md5_unroll1.cpp:60:12: error: cannot convert ‘unsigned char [8]’ to ‘std::
       |            unsigned char [8]
 In file included from md5_unroll1.cpp:1:
 md51.h:18:50: note:   initializing argument 1 of ‘static void MD5::encode(std::vector<unsigned char>&, const std::vector<unsigned int>&)’
-   18 |   static void encode(std::vector<unsigned char>& output, const std::vector<unsigned int>& input); // Removed the 'len' parameter
+   18 |   static void encode(std::vector<unsigned char>& output, const std::vector<unsigned int>& input);
       |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
 md5_unroll1.cpp:70:11: error: no matching function for call to ‘MD5::encode(std::array<unsigned char, 16>&, std::array<unsigned int, 4>&, int)’
    70 |     encode(digest, state, 16);
       |     ~~~~~~^~~~~~~~~~~~~~~~~~~
 In file included from md5_unroll1.cpp:1:
 md51.h:18:15: note: candidate: ‘static void MD5::encode(std::vector<unsigned char>&, const std::vector<unsigned int>&)’
-   18 |   static void encode(std::vector<unsigned char>& output, const std::vector<unsigned int>& input); // Removed the 'len' parameter
+   18 |   static void encode(std::vector<unsigned char>& output, const std::vector<unsigned int>& input);
       |               ^~~~~~
 md51.h:18:15: note:   candidate expects 2 arguments, 3 provided
 md5_unroll1.cpp: At global scope:
@@ -80,7 +84,7 @@ md5_unroll1.cpp:83:6: error: no declaration matches ‘void MD5::encode(unsigned
       |      ^~~
 In file included from md5_unroll1.cpp:1:
 md51.h:18:15: note: candidate is: ‘static void MD5::encode(std::vector<unsigned char>&, const std::vector<unsigned int>&)’
-   18 |   static void encode(std::vector<unsigned char>& output, const std::vector<unsigned int>& input); // Removed the 'len' parameter
+   18 |   static void encode(std::vector<unsigned char>& output, const std::vector<unsigned int>& input);
       |               ^~~~~~
 md51.h:8:7: note: ‘class MD5’ defined here
     8 | class MD5 {
@@ -90,7 +94,7 @@ md5_unroll1.cpp:93:6: error: no declaration matches ‘void MD5::encode(unsigned
       |      ^~~
 In file included from md5_unroll1.cpp:1:
 md51.h:18:15: note: candidate is: ‘static void MD5::encode(std::vector<unsigned char>&, const std::vector<unsigned int>&)’
-   18 |   static void encode(std::vector<unsigned char>& output, const std::vector<unsigned int>& input); // Removed the 'len' parameter
+   18 |   static void encode(std::vector<unsigned char>& output, const std::vector<unsigned int>& input);
       |               ^~~~~~
 md51.h:8:7: note: ‘class MD5’ defined here
     8 | class MD5 {
@@ -137,4 +141,383 @@ In file included from md5_unroll1.cpp:1:
 md51.h:13:15: note: from previous declaration ‘std::string MD5::hex2String() const noexcept’
    13 |   std::string hex2String() const noexcept;
       |               ^~~~~~~~~~
-make: *** [Makefile:4: pure] Error 1
+In file included from util1.cpp:1:
+util1.h:11:61: error: conversion from ‘const char [63]’ to non-scalar type ‘const std::array<char, 62>’ requested
+   11 | constexpr std::array<char, CONST_CHARSET_LENGTH> alphabet = CONST_CHARSET;
+      |                                                             ^~~~~~~~~~~~~
+make: *** [Makefile:13: md5craker1] Error 1
+In file included from mainMPI1.cpp:13:
+util1.h:11:61: error: conversion from ‘const char [63]’ to non-scalar type ‘const std::array<char, 62>’ requested
+   11 | constexpr std::array<char, CONST_CHARSET_LENGTH> alphabet = CONST_CHARSET;
+      |                                                             ^~~~~~~~~~~~~
+mainMPI1.cpp:19:11: error: redefinition of ‘const int CONST_CHARSET_LENGTH’
+   19 | const int CONST_CHARSET_LENGTH = 62; // Assuming 26 letters (case-insensitive) + 10 digits
+      |           ^~~~~~~~~~~~~~~~~~~~
+In file included from mainMPI1.cpp:13:
+util1.h:8:15: note: ‘constexpr const int CONST_CHARSET_LENGTH’ previously defined here
+    8 | constexpr int CONST_CHARSET_LENGTH = sizeof(CONST_CHARSET) - 1;
+      |               ^~~~~~~~~~~~~~~~~~~~
+mainMPI1.cpp:21:14: error: conflicting declaration ‘std::vector<char> alphabet’
+   21 | vector<char> alphabet;
+      |              ^~~~~~~~
+In file included from mainMPI1.cpp:13:
+util1.h:11:50: note: previous declaration as ‘constexpr const std::array<char, 62> alphabet’
+   11 | constexpr std::array<char, CONST_CHARSET_LENGTH> alphabet = CONST_CHARSET;
+      |                                                  ^~~~~~~~
+mainMPI1.cpp: In function ‘void md5_crack(std::string, std::string)’:
+mainMPI1.cpp:113:52: error: ‘const struct std::array<char, 62>’ has no member named ‘push_back’
+  113 |         for (char c = 'A'; c <= 'Z'; c++) alphabet.push_back(c);
+      |                                                    ^~~~~~~~~
+mainMPI1.cpp:114:52: error: ‘const struct std::array<char, 62>’ has no member named ‘push_back’
+  114 |         for (char c = 'a'; c <= 'z'; c++) alphabet.push_back(c);
+      |                                                    ^~~~~~~~~
+mainMPI1.cpp:115:47: error: ‘const struct std::array<char, 62>’ has no member named ‘push_back’
+  115 |         for (int i = 0; i <= 9; i++) alphabet.push_back('0' + i);
+      |                                               ^~~~~~~~~
+md5_unroll1.cpp: In constructor ‘MD5::MD5(const string&)’:
+md5_unroll1.cpp:60:12: error: cannot convert ‘unsigned char [8]’ to ‘std::vector<unsigned char>&’
+   60 |     encode(bits, count); // Use the overloaded version
+      |            ^~~~
+      |            |
+      |            unsigned char [8]
+In file included from md5_unroll1.cpp:1:
+md51.h:18:50: note:   initializing argument 1 of ‘static void MD5::encode(std::vector<unsigned char>&, const std::vector<unsigned int>&)’
+   18 |   static void encode(std::vector<unsigned char>& output, const std::vector<unsigned int>& input);
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+md5_unroll1.cpp:70:11: error: no matching function for call to ‘MD5::encode(std::array<unsigned char, 16>&, std::array<unsigned int, 4>&, int)’
+   70 |     encode(digest, state, 16);
+      |     ~~~~~~^~~~~~~~~~~~~~~~~~~
+In file included from md5_unroll1.cpp:1:
+md51.h:18:15: note: candidate: ‘static void MD5::encode(std::vector<unsigned char>&, const std::vector<unsigned int>&)’
+   18 |   static void encode(std::vector<unsigned char>& output, const std::vector<unsigned int>& input);
+      |               ^~~~~~
+md51.h:18:15: note:   candidate expects 2 arguments, 3 provided
+md5_unroll1.cpp: At global scope:
+md5_unroll1.cpp:76:6: error: no declaration matches ‘void MD5::padding(unsigned int*, const unsigned char*, int)’
+   76 | void MD5::padding(unsigned int output[], const unsigned char input[], int len) {
+      |      ^~~
+In file included from md5_unroll1.cpp:1:
+md51.h:17:15: note: candidate is: ‘static void MD5::padding(std::vector<unsigned int>&, const std::vector<unsigned char>&, int)’
+   17 |   static void padding(std::vector<unsigned int>& output, const std::vector<unsigned char>& input, int len);
+      |               ^~~~~~~
+md51.h:8:7: note: ‘class MD5’ defined here
+    8 | class MD5 {
+      |       ^~~
+md5_unroll1.cpp:83:6: error: no declaration matches ‘void MD5::encode(unsigned char*, const unsigned int*, int)’
+   83 | void MD5::encode(unsigned char output[], const unsigned int input[], int len) {
+      |      ^~~
+In file included from md5_unroll1.cpp:1:
+md51.h:18:15: note: candidate is: ‘static void MD5::encode(std::vector<unsigned char>&, const std::vector<unsigned int>&)’
+   18 |   static void encode(std::vector<unsigned char>& output, const std::vector<unsigned int>& input);
+      |               ^~~~~~
+md51.h:8:7: note: ‘class MD5’ defined here
+    8 | class MD5 {
+      |       ^~~
+md5_unroll1.cpp:93:6: error: no declaration matches ‘void MD5::encode(unsigned char*, const unsigned char*)’
+   93 | void MD5::encode(unsigned char output[], const unsigned char input[8]) {
+      |      ^~~
+In file included from md5_unroll1.cpp:1:
+md51.h:18:15: note: candidate is: ‘static void MD5::encode(std::vector<unsigned char>&, const std::vector<unsigned int>&)’
+   18 |   static void encode(std::vector<unsigned char>& output, const std::vector<unsigned int>& input);
+      |               ^~~~~~
+md51.h:8:7: note: ‘class MD5’ defined here
+    8 | class MD5 {
+      |       ^~~
+md5_unroll1.cpp:99:6: error: no declaration matches ‘void MD5::processBlock(const unsigned char*)’
+   99 | void MD5::processBlock(const unsigned char block[64]) {
+      |      ^~~
+In file included from md5_unroll1.cpp:1:
+md51.h:16:8: note: candidate is: ‘void MD5::processBlock(const std::array<unsigned char, 64>&)’
+   16 |   void processBlock(const std::array<unsigned char, 64>& block);
+      |        ^~~~~~~~~~~~
+md51.h:8:7: note: ‘class MD5’ defined here
+    8 | class MD5 {
+      |       ^~~
+md5_unroll1.cpp:200:6: error: declaration of ‘void MD5::pipeline(const unsigned char*, int)’ has a different exception specifier
+  200 | void MD5::pipeline(const unsigned char input[], int length) {
+      |      ^~~
+In file included from md5_unroll1.cpp:1:
+md51.h:11:8: note: from previous declaration ‘void MD5::pipeline(const unsigned char*, int) noexcept’
+   11 |   void pipeline(const unsigned char* buf, int length) noexcept;
+      |        ^~~~~~~~
+md5_unroll1.cpp: In member function ‘void MD5::pipeline(const unsigned char*, int)’:
+md5_unroll1.cpp:222:20: error: cannot convert ‘const unsigned char*’ to ‘const std::array<unsigned char, 64>&’
+  222 |       processBlock(&input[i]);
+      |                    ^~~~~~~~~
+      |                    |
+      |                    const unsigned char*
+In file included from md5_unroll1.cpp:1:
+md51.h:16:58: note:   initializing argument 1 of ‘void MD5::processBlock(const std::array<unsigned char, 64>&)’
+   16 |   void processBlock(const std::array<unsigned char, 64>& block);
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+md5_unroll1.cpp: At global scope:
+md5_unroll1.cpp:232:6: error: declaration of ‘void MD5::pipeline(const char*, int)’ has a different exception specifier
+  232 | void MD5::pipeline(const char input[], int length) {
+      |      ^~~
+In file included from md5_unroll1.cpp:1:
+md51.h:12:8: note: from previous declaration ‘void MD5::pipeline(const char*, int) noexcept’
+   12 |   void pipeline(const char* buf, int length) noexcept;
+      |        ^~~~~~~~
+md5_unroll1.cpp:239:13: error: declaration of ‘std::string MD5::hex2String() const’ has a different exception specifier
+  239 | std::string MD5::hex2String() const {
+      |             ^~~
+In file included from md5_unroll1.cpp:1:
+md51.h:13:15: note: from previous declaration ‘std::string MD5::hex2String() const noexcept’
+   13 |   std::string hex2String() const noexcept;
+      |               ^~~~~~~~~~
+In file included from util1.cpp:1:
+util1.h:11:61: error: conversion from ‘const char [63]’ to non-scalar type ‘const std::array<char, 62>’ requested
+   11 | constexpr std::array<char, CONST_CHARSET_LENGTH> alphabet = CONST_CHARSET;
+      |                                                             ^~~~~~~~~~~~~
+make: *** [Makefile:16: md5craker_mpi1] Error 1
+In file included from mainOpenMP1.cpp:10:
+util1.h:11:61: error: conversion from ‘const char [63]’ to non-scalar type ‘const std::array<char, 62>’ requested
+   11 | constexpr std::array<char, CONST_CHARSET_LENGTH> alphabet = CONST_CHARSET;
+      |                                                             ^~~~~~~~~~~~~
+mainOpenMP1.cpp:16:11: error: redefinition of ‘const int CONST_CHARSET_LENGTH’
+   16 | const int CONST_CHARSET_LENGTH = 62; // Assuming 26 letters (case-insensitive) + 10 digits
+      |           ^~~~~~~~~~~~~~~~~~~~
+In file included from mainOpenMP1.cpp:10:
+util1.h:8:15: note: ‘constexpr const int CONST_CHARSET_LENGTH’ previously defined here
+    8 | constexpr int CONST_CHARSET_LENGTH = sizeof(CONST_CHARSET) - 1;
+      |               ^~~~~~~~~~~~~~~~~~~~
+mainOpenMP1.cpp: In function ‘int main(int, char**)’:
+mainOpenMP1.cpp:34:9: error: ‘transform’ was not declared in this scope
+   34 |         transform(type.begin(), type.end(), type.begin(), ::toupper);
+      |         ^~~~~~~~~
+mainOpenMP1.cpp: In function ‘void md5_crack(std::string, std::string)’:
+mainOpenMP1.cpp:78:51: error: ‘pow’ was not declared in this scope
+   78 |         long long maxVal = static_cast<long long>(pow(CONST_CHARSET_LENGTH, PASSWORD_LEN));
+      |                                                   ^~~
+md5_unroll1.cpp: In constructor ‘MD5::MD5(const string&)’:
+md5_unroll1.cpp:60:12: error: cannot convert ‘unsigned char [8]’ to ‘std::vector<unsigned char>&’
+   60 |     encode(bits, count); // Use the overloaded version
+      |            ^~~~
+      |            |
+      |            unsigned char [8]
+In file included from md5_unroll1.cpp:1:
+md51.h:18:50: note:   initializing argument 1 of ‘static void MD5::encode(std::vector<unsigned char>&, const std::vector<unsigned int>&)’
+   18 |   static void encode(std::vector<unsigned char>& output, const std::vector<unsigned int>& input);
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+md5_unroll1.cpp:70:11: error: no matching function for call to ‘MD5::encode(std::array<unsigned char, 16>&, std::array<unsigned int, 4>&, int)’
+   70 |     encode(digest, state, 16);
+      |     ~~~~~~^~~~~~~~~~~~~~~~~~~
+In file included from md5_unroll1.cpp:1:
+md51.h:18:15: note: candidate: ‘static void MD5::encode(std::vector<unsigned char>&, const std::vector<unsigned int>&)’
+   18 |   static void encode(std::vector<unsigned char>& output, const std::vector<unsigned int>& input);
+      |               ^~~~~~
+md51.h:18:15: note:   candidate expects 2 arguments, 3 provided
+md5_unroll1.cpp: At global scope:
+md5_unroll1.cpp:76:6: error: no declaration matches ‘void MD5::padding(unsigned int*, const unsigned char*, int)’
+   76 | void MD5::padding(unsigned int output[], const unsigned char input[], int len) {
+      |      ^~~
+In file included from md5_unroll1.cpp:1:
+md51.h:17:15: note: candidate is: ‘static void MD5::padding(std::vector<unsigned int>&, const std::vector<unsigned char>&, int)’
+   17 |   static void padding(std::vector<unsigned int>& output, const std::vector<unsigned char>& input, int len);
+      |               ^~~~~~~
+md51.h:8:7: note: ‘class MD5’ defined here
+    8 | class MD5 {
+      |       ^~~
+md5_unroll1.cpp:83:6: error: no declaration matches ‘void MD5::encode(unsigned char*, const unsigned int*, int)’
+   83 | void MD5::encode(unsigned char output[], const unsigned int input[], int len) {
+      |      ^~~
+In file included from md5_unroll1.cpp:1:
+md51.h:18:15: note: candidate is: ‘static void MD5::encode(std::vector<unsigned char>&, const std::vector<unsigned int>&)’
+   18 |   static void encode(std::vector<unsigned char>& output, const std::vector<unsigned int>& input);
+      |               ^~~~~~
+md51.h:8:7: note: ‘class MD5’ defined here
+    8 | class MD5 {
+      |       ^~~
+md5_unroll1.cpp:93:6: error: no declaration matches ‘void MD5::encode(unsigned char*, const unsigned char*)’
+   93 | void MD5::encode(unsigned char output[], const unsigned char input[8]) {
+      |      ^~~
+In file included from md5_unroll1.cpp:1:
+md51.h:18:15: note: candidate is: ‘static void MD5::encode(std::vector<unsigned char>&, const std::vector<unsigned int>&)’
+   18 |   static void encode(std::vector<unsigned char>& output, const std::vector<unsigned int>& input);
+      |               ^~~~~~
+md51.h:8:7: note: ‘class MD5’ defined here
+    8 | class MD5 {
+      |       ^~~
+md5_unroll1.cpp:99:6: error: no declaration matches ‘void MD5::processBlock(const unsigned char*)’
+   99 | void MD5::processBlock(const unsigned char block[64]) {
+      |      ^~~
+In file included from md5_unroll1.cpp:1:
+md51.h:16:8: note: candidate is: ‘void MD5::processBlock(const std::array<unsigned char, 64>&)’
+   16 |   void processBlock(const std::array<unsigned char, 64>& block);
+      |        ^~~~~~~~~~~~
+md51.h:8:7: note: ‘class MD5’ defined here
+    8 | class MD5 {
+      |       ^~~
+md5_unroll1.cpp:200:6: error: declaration of ‘void MD5::pipeline(const unsigned char*, int)’ has a different exception specifier
+  200 | void MD5::pipeline(const unsigned char input[], int length) {
+      |      ^~~
+In file included from md5_unroll1.cpp:1:
+md51.h:11:8: note: from previous declaration ‘void MD5::pipeline(const unsigned char*, int) noexcept’
+   11 |   void pipeline(const unsigned char* buf, int length) noexcept;
+      |        ^~~~~~~~
+md5_unroll1.cpp: In member function ‘void MD5::pipeline(const unsigned char*, int)’:
+md5_unroll1.cpp:222:20: error: cannot convert ‘const unsigned char*’ to ‘const std::array<unsigned char, 64>&’
+  222 |       processBlock(&input[i]);
+      |                    ^~~~~~~~~
+      |                    |
+      |                    const unsigned char*
+In file included from md5_unroll1.cpp:1:
+md51.h:16:58: note:   initializing argument 1 of ‘void MD5::processBlock(const std::array<unsigned char, 64>&)’
+   16 |   void processBlock(const std::array<unsigned char, 64>& block);
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+md5_unroll1.cpp: At global scope:
+md5_unroll1.cpp:232:6: error: declaration of ‘void MD5::pipeline(const char*, int)’ has a different exception specifier
+  232 | void MD5::pipeline(const char input[], int length) {
+      |      ^~~
+In file included from md5_unroll1.cpp:1:
+md51.h:12:8: note: from previous declaration ‘void MD5::pipeline(const char*, int) noexcept’
+   12 |   void pipeline(const char* buf, int length) noexcept;
+      |        ^~~~~~~~
+md5_unroll1.cpp:239:13: error: declaration of ‘std::string MD5::hex2String() const’ has a different exception specifier
+  239 | std::string MD5::hex2String() const {
+      |             ^~~
+In file included from md5_unroll1.cpp:1:
+md51.h:13:15: note: from previous declaration ‘std::string MD5::hex2String() const noexcept’
+   13 |   std::string hex2String() const noexcept;
+      |               ^~~~~~~~~~
+In file included from util1.cpp:1:
+util1.h:11:61: error: conversion from ‘const char [63]’ to non-scalar type ‘const std::array<char, 62>’ requested
+   11 | constexpr std::array<char, CONST_CHARSET_LENGTH> alphabet = CONST_CHARSET;
+      |                                                             ^~~~~~~~~~~~~
+make: *** [Makefile:19: md5craker_omp1] Error 1
+In file included from mainHybrid1.cpp:12:
+util1.h:11:61: error: conversion from ‘const char [63]’ to non-scalar type ‘const std::array<char, 62>’ requested
+   11 | constexpr std::array<char, CONST_CHARSET_LENGTH> alphabet = CONST_CHARSET;
+      |                                                             ^~~~~~~~~~~~~
+mainHybrid1.cpp:19:11: error: redefinition of ‘const int PASSWORD_LEN’
+   19 | const int PASSWORD_LEN = 8;    // Adjust as needed
+      |           ^~~~~~~~~~~~
+In file included from mainHybrid1.cpp:12:
+util1.h:6:15: note: ‘constexpr const int PASSWORD_LEN’ previously defined here
+    6 | constexpr int PASSWORD_LEN = 5;
+      |               ^~~~~~~~~~~~
+mainHybrid1.cpp: In function ‘void md5_crack_mpi(std::string, std::string)’:
+mainHybrid1.cpp:38:23: error: ‘pow’ was not declared in this scope
+   38 |   long long max_val = pow(CHARSET_LENGTH, PASSWORD_LEN);
+      |                       ^~~
+mainHybrid1.cpp:75:40: error: too many arguments to function ‘std::string customToString(long long int)’
+   75 |       string candidate = customToString(i, charset);
+      |                          ~~~~~~~~~~~~~~^~~~~~~~~~~~
+In file included from mainHybrid1.cpp:12:
+util1.h:15:13: note: declared here
+   15 | std::string customToString(const long long val);
+      |             ^~~~~~~~~~~~~~
+mainHybrid1.cpp:74:5: error: invalid controlling predicate
+   74 |     for (long long i = start; i < end && !found; i++) {
+      |     ^~~
+mainHybrid1.cpp:85:31: error: invalid conversion from ‘volatile void*’ to ‘void*’ [-fpermissive]
+   85 |   MPI_Allreduce(MPI_IN_PLACE, &found, 1, MPI_C_BOOL, MPI_LOR, MPI_COMM_WORLD);
+      |                               ^~~~~~
+      |                               |
+      |                               volatile void*
+In file included from mainHybrid1.cpp:5:
+/opt/apps/openmpi/x86_64/4.1.5/include/mpi.h:1341:61: note:   initializing argument 2 of ‘int MPI_Allreduce(const void*, void*, int, MPI_Datatype, MPI_Op, MPI_Comm)’
+ 1341 | OMPI_DECLSPEC  int MPI_Allreduce(const void *sendbuf, void *recvbuf, int count,
+      |                                                       ~~~~~~^~~~~~~
+mainHybrid1.cpp: In function ‘int main(int, char**)’:
+mainHybrid1.cpp:109:5: error: ‘show_helper’ was not declared in this scope; did you mean ‘showHelper’?
+  109 |     show_helper();
+      |     ^~~~~~~~~~~
+      |     showHelper
+md5_unroll1.cpp: In constructor ‘MD5::MD5(const string&)’:
+md5_unroll1.cpp:60:12: error: cannot convert ‘unsigned char [8]’ to ‘std::vector<unsigned char>&’
+   60 |     encode(bits, count); // Use the overloaded version
+      |            ^~~~
+      |            |
+      |            unsigned char [8]
+In file included from md5_unroll1.cpp:1:
+md51.h:18:50: note:   initializing argument 1 of ‘static void MD5::encode(std::vector<unsigned char>&, const std::vector<unsigned int>&)’
+   18 |   static void encode(std::vector<unsigned char>& output, const std::vector<unsigned int>& input);
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+md5_unroll1.cpp:70:11: error: no matching function for call to ‘MD5::encode(std::array<unsigned char, 16>&, std::array<unsigned int, 4>&, int)’
+   70 |     encode(digest, state, 16);
+      |     ~~~~~~^~~~~~~~~~~~~~~~~~~
+In file included from md5_unroll1.cpp:1:
+md51.h:18:15: note: candidate: ‘static void MD5::encode(std::vector<unsigned char>&, const std::vector<unsigned int>&)’
+   18 |   static void encode(std::vector<unsigned char>& output, const std::vector<unsigned int>& input);
+      |               ^~~~~~
+md51.h:18:15: note:   candidate expects 2 arguments, 3 provided
+md5_unroll1.cpp: At global scope:
+md5_unroll1.cpp:76:6: error: no declaration matches ‘void MD5::padding(unsigned int*, const unsigned char*, int)’
+   76 | void MD5::padding(unsigned int output[], const unsigned char input[], int len) {
+      |      ^~~
+In file included from md5_unroll1.cpp:1:
+md51.h:17:15: note: candidate is: ‘static void MD5::padding(std::vector<unsigned int>&, const std::vector<unsigned char>&, int)’
+   17 |   static void padding(std::vector<unsigned int>& output, const std::vector<unsigned char>& input, int len);
+      |               ^~~~~~~
+md51.h:8:7: note: ‘class MD5’ defined here
+    8 | class MD5 {
+      |       ^~~
+md5_unroll1.cpp:83:6: error: no declaration matches ‘void MD5::encode(unsigned char*, const unsigned int*, int)’
+   83 | void MD5::encode(unsigned char output[], const unsigned int input[], int len) {
+      |      ^~~
+In file included from md5_unroll1.cpp:1:
+md51.h:18:15: note: candidate is: ‘static void MD5::encode(std::vector<unsigned char>&, const std::vector<unsigned int>&)’
+   18 |   static void encode(std::vector<unsigned char>& output, const std::vector<unsigned int>& input);
+      |               ^~~~~~
+md51.h:8:7: note: ‘class MD5’ defined here
+    8 | class MD5 {
+      |       ^~~
+md5_unroll1.cpp:93:6: error: no declaration matches ‘void MD5::encode(unsigned char*, const unsigned char*)’
+   93 | void MD5::encode(unsigned char output[], const unsigned char input[8]) {
+      |      ^~~
+In file included from md5_unroll1.cpp:1:
+md51.h:18:15: note: candidate is: ‘static void MD5::encode(std::vector<unsigned char>&, const std::vector<unsigned int>&)’
+   18 |   static void encode(std::vector<unsigned char>& output, const std::vector<unsigned int>& input);
+      |               ^~~~~~
+md51.h:8:7: note: ‘class MD5’ defined here
+    8 | class MD5 {
+      |       ^~~
+md5_unroll1.cpp:99:6: error: no declaration matches ‘void MD5::processBlock(const unsigned char*)’
+   99 | void MD5::processBlock(const unsigned char block[64]) {
+      |      ^~~
+In file included from md5_unroll1.cpp:1:
+md51.h:16:8: note: candidate is: ‘void MD5::processBlock(const std::array<unsigned char, 64>&)’
+   16 |   void processBlock(const std::array<unsigned char, 64>& block);
+      |        ^~~~~~~~~~~~
+md51.h:8:7: note: ‘class MD5’ defined here
+    8 | class MD5 {
+      |       ^~~
+md5_unroll1.cpp:200:6: error: declaration of ‘void MD5::pipeline(const unsigned char*, int)’ has a different exception specifier
+  200 | void MD5::pipeline(const unsigned char input[], int length) {
+      |      ^~~
+In file included from md5_unroll1.cpp:1:
+md51.h:11:8: note: from previous declaration ‘void MD5::pipeline(const unsigned char*, int) noexcept’
+   11 |   void pipeline(const unsigned char* buf, int length) noexcept;
+      |        ^~~~~~~~
+md5_unroll1.cpp: In member function ‘void MD5::pipeline(const unsigned char*, int)’:
+md5_unroll1.cpp:222:20: error: cannot convert ‘const unsigned char*’ to ‘const std::array<unsigned char, 64>&’
+  222 |       processBlock(&input[i]);
+      |                    ^~~~~~~~~
+      |                    |
+      |                    const unsigned char*
+In file included from md5_unroll1.cpp:1:
+md51.h:16:58: note:   initializing argument 1 of ‘void MD5::processBlock(const std::array<unsigned char, 64>&)’
+   16 |   void processBlock(const std::array<unsigned char, 64>& block);
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+md5_unroll1.cpp: At global scope:
+md5_unroll1.cpp:232:6: error: declaration of ‘void MD5::pipeline(const char*, int)’ has a different exception specifier
+  232 | void MD5::pipeline(const char input[], int length) {
+      |      ^~~
+In file included from md5_unroll1.cpp:1:
+md51.h:12:8: note: from previous declaration ‘void MD5::pipeline(const char*, int) noexcept’
+   12 |   void pipeline(const char* buf, int length) noexcept;
+      |        ^~~~~~~~
+md5_unroll1.cpp:239:13: error: declaration of ‘std::string MD5::hex2String() const’ has a different exception specifier
+  239 | std::string MD5::hex2String() const {
+      |             ^~~
+In file included from md5_unroll1.cpp:1:
+md51.h:13:15: note: from previous declaration ‘std::string MD5::hex2String() const noexcept’
+   13 |   std::string hex2String() const noexcept;
+      |               ^~~~~~~~~~
+In file included from util1.cpp:1:
+util1.h:11:61: error: conversion from ‘const char [63]’ to non-scalar type ‘const std::array<char, 62>’ requested
+   11 | constexpr std::array<char, CONST_CHARSET_LENGTH> alphabet = CONST_CHARSET;
+      |                                                             ^~~~~~~~~~~~~
+make: *** [Makefile:22: md5craker_hybrid1] Error 1
+make: Target 'all' not remade because of errors.

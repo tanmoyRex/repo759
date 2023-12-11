@@ -12,92 +12,54 @@
 #include "md51.h"
 #include "util1.h"
 
-using namespace std;
-using namespace chrono;
 
-// Define constants
-constexpr int CHARSET_LENGTH = 62;
 constexpr int PASSWORD_LEN = 8;
 
-// Generate character set
-vector<char> generate_charset() {
-  vector<char> charset;
-  for (char c = 'A'; c <= 'Z'; c++) charset.push_back(c);
-  for (char c = 'a'; c <= 'z'; c++) charset.push_back(c);
-  for (int i = 0; i <= 9; i++) charset.push_back('0' + i);
-  return charset;
-}
+using namespace std;
+using namespace std::chrono;
 
-// Hash cracking function
-void md5_crack(string hash, string filename) {
-  // Initialize variables
-  int tries = 0;
-  long long max_val = pow(CHARSET_LENGTH, PASSWORD_LEN);
-  high_resolution_clock::time_point start, end;
-  duration<double, std::milli> duration;
-
-  // Start timing
-  start = high_resolution_clock::now();
-
-  // Check if dictionary file is provided
-  if (!filename.empty()) {
-    // Dictionary cracking
-    cout << "Cracking with dictionary..." << endl;
-    ifstream file(filename);
-    string pass;
-    while (file >> pass) {
-      tries++;
-      string hash_sum = md5(pass);
-      if (hash_sum == hash) {
-        end = high_resolution_clock::now();
-        duration = duration_cast<duration<double, std::milli>>(end - start);
-        cout << "[Found] - " << pass << " (" << tries << " tries, " << duration.count() / 1000 << "s)" << endl;
-        return;
-      }
-    }
-    cout << "Password not found in dictionary." << endl;
-  } else {
-    // Brute-force cracking
-    cout << "Generating data..." << endl;
-    cout << "Total combinations: " << max_val << endl;
-    vector<char> charset = generate_charset();
-
-    long long total_count = 0;
-    for (long long i = 0; i < max_val; i++) {
-      total_count++;
-      string candidate = customToString(i, charset);
-      string hash_sum = md5(candidate);
-      if (hash_sum == hash) {
-        end = high_resolution_clock::now();
-        duration = duration_cast<duration<double, std::milli>>(end - start);
-        cout << "*** Password found - " << candidate << " ***" << endl;
-        cout << "Duration: " << duration.count() / 1000 << " sec" << endl;
-        cout << "Throughput: " << total_count / duration.count() * 1000 << " #hash/sec" << endl;
-        return;
-      }
-    }
-    cout << "Password not found after trying all combinations." << endl;
-  }
-}
+// Function declarations
+string md5(const string& str);
+void md5_crack(const string& hash, const string& charset);
 
 int main(int argc, char* argv[]) {
-  if (argc != 3 && argc != 4) {
-    show_helper();
-    return 1;
-  }
+    if (argc != 3) {
+        cerr << "Usage: " << argv[0] << " [HASH] [CHARSET]" << endl;
+        return 1;
+    }
 
-  string algorithm(argv[1]);
-  transform(algorithm.begin(), algorithm.end(), algorithm.begin(), ::toupper);
+    showHelper();
+    string hash = argv[1];
+    string charset = argv[2];
 
-  if (algorithm != "MD5") {
-    cout << "Unsupported algorithm: " << algorithm << endl;
-    return 1;
-  }
+    md5_crack(hash, charset);
 
-  string hash(argv[2]);
-  string filename = argc == 4 ? argv[3] : "";
+    return 0;
+}
 
-  md5_crack(hash, filename);
+// Function definitions
 
-  return 0;
+void md5_crack(const string& hash, const string& charset) {
+    high_resolution_clock::time_point start, end;
+    duration<double, milli> duration;
+
+    start = high_resolution_clock::now();
+    for (long long i = 0; i < static_cast<long long>(pow(charset.size(), PASSWORD_LEN)); ++i) {
+        string candidate = customToString(i, charset);
+        if (md5(candidate) == hash) {
+            cout << "Password found: " << candidate << endl;
+            break;
+        }
+    }
+    end = high_resolution_clock::now();
+
+    duration = duration_cast<duration<double>>(end - start);
+    cout << "Time taken: " << duration.count() << " seconds" << endl;
+}
+
+// You can replace the following md5 function with your actual implementation
+string md5(const string& str) {
+    // Your MD5 implementation goes here
+    // ...
+    return ""; // Placeholder return value
 }
