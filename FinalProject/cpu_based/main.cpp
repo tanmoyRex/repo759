@@ -7,7 +7,7 @@
 #include <cmath>
 
 #include "omp.h"
-#include "md5.h"
+#include "md51.h"
 #include "util1.h"
 
 using namespace std;
