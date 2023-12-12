@@ -17,3 +17,4 @@ make
 ./md5craker 938c2cc0dcc05f2b68c4287040cfcf71 # frog
 ./md5craker 40687c8206d15373954d8b27c6724f62 # Jack
 ./md5craker 5501462a4c13dd55a6b236ef4550e3e4 # Erica
+
