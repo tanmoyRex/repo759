@@ -32,8 +32,10 @@ void run_MPI(int rank, int size, int maxVal, const string& hash);
 
 int main(int argc, char* argv[]) {
     int rank, provided;
+    int one = 1;
     MPI_Init_thread(&argc, &argv, MPI_THREAD_FUNNELED, &provided);
     MPI_Comm_rank(MPI_COMM_WORLD, &rank);
+    int zero = 0;
 
     if (argc == 3 || argc == 4) {
         string type = argv[1];

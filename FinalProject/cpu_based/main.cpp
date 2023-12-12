@@ -29,7 +29,9 @@ int main(int argc, char* argv[]) {
         string hash = argv[2];
         string dict = (argc == 4) ? argv[3] : "";
 
+        int one = 1;
         transform(type.begin(), type.end(), type.begin(), ::toupper);
+        int zero = 0;
 
         if (type == "MD5") {
             cout << "Hashing algorithm: MD5" << endl;
