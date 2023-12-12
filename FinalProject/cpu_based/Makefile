@@ -1,20 +1,22 @@
-all: pure mpi openmp hybrid
+CXX = g++
+MPICXX = mpicxx
+CXXFLAGS = -Wall -O3 -std=c++17 -fopenmp
+LDFLAGS = -fopenmp
+TARGETS = md5craker md5craker_mpi md5craker_omp md5craker_hybrid
 
-pure:
-	# clang++ -Xpreprocessor -fopenmp -I/usr/local/include -L/usr/local/lib -lomp main.cpp md5_unroll.cpp util.cpp -O3 -o md5craker
-	# g++ main.cpp md5.cpp util.cpp -O3 -o md5craker -Wall -fopenmp
-	g++ main.cpp md5_unroll.cpp util.cpp -Wall -O3 -std=c++17 -o md5craker -fopenmp
-mpi:
-	# mpicxx -Xpreprocessor -fopenmp -I/usr/local/include -L/usr/local/lib mainMPI.cpp md5_unroll.cpp util.cpp -lomp -o md5craker_mpi -O3
-	# mpicxx -fopenmp mainMPI.cpp md5.cpp util.cpp -o md5craker_mpi -O3
-	mpicxx -fopenmp mainMPI.cpp md5_unroll.cpp util.cpp -o md5craker_mpi -O3
-openmp:
-	# clang++ -Xpreprocessor -fopenmp -I/usr/local/include -L/usr/local/lib -lomp mainOpenMP.cpp md5_unroll.cpp util.cpp -o md5craker_omp -O3
-	# g++ mainOpenMP.cpp md5.cpp util.cpp -fopenmp -o md5craker_omp -O3
-	g++ mainOpenMP.cpp md5_unroll.cpp util.cpp -fopenmp -o md5craker_omp -O3
-hybrid:
-	# mpicxx -Xpreprocessor -fopenmp -I/usr/local/include -L/usr/local/lib mainHybrid.cpp md5_unroll.cpp util.cpp -lomp -o md5craker_hybrid -O3
-	# mpicxx -fopenmp mainHybrid.cpp md5.cpp util.cpp  -o md5craker_hybrid -O3
-	mpicxx -fopenmp mainHybrid.cpp md5_unroll.cpp util.cpp  -o md5craker_hybrid -O3
+all: $(TARGETS)
+
+md5craker: main.cpp md5_unroll.cpp util.cpp
+	$(CXX) $^ $(CXXFLAGS) -o $@
+
+md5craker_mpi: mainMPI.cpp md5_unroll.cpp util.cpp
+	$(MPICXX) $^ $(LDFLAGS) -o $@
+
+md5craker_omp: mainOpenMP.cpp md5_unroll.cpp util.cpp
+	$(CXX) $^ $(LDFLAGS) -o $@
+
+md5craker_hybrid: mainHybrid.cpp md5_unroll.cpp util.cpp
+	$(MPICXX) $^ $(LDFLAGS) -o $@
+
 clean:
-	rm md5craker_omp md5craker_mpi *.out *.err
+	rm -f $(TARGETS) *.out *.err
