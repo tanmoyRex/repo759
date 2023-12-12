@@ -1,6 +1,11 @@
-### Todo
-1. Add without wordlist mode
+## README
 
-### Quick start
-1. Prepare wordlist `./download.sh` or `sbatch download.sh`
-2. Compile and run example `./run.sh` or `sbatch run.sh` 
+### To-Do
+- Implement "Without Wordlist" mode.
+
+### Quick Start
+1. Prepare the wordlist:
+   - Run `./download.sh` or use batch processing with `sbatch download.sh`.
+2. Compile and execute the example:
+   - Run `./run.sh` or use batch processing with `sbatch run.sh`.
+

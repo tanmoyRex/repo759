@@ -1,14 +1,14 @@
+#pragma once
+
 #include <iostream>
 #include <vector>
-#define PASSWORD_LEN 5
-#define CONST_CHARSET "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
-#define CONST_CHARSET_LENGTH (sizeof(CONST_CHARSET) - 1)
+#include <string>
 
-using namespace std;
+constexpr int PASSWORD_LEN = 5;
+constexpr char CONST_CHARSET[] = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+constexpr size_t CONST_CHARSET_LENGTH = sizeof(CONST_CHARSET) - 1;
 
-// variable
-extern vector<char> alphabet;
+extern std::vector<char> alphabet;
 
-// function
 void showHelper();
-string customToString(long long val);
+std::string customToString(long long val);

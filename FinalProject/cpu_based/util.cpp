@@ -1,14 +1,15 @@
 #include "util.h"
+#include <iostream>
 #include <string>
 
 void showHelper() {
-	cout << "Usage: ./md5craker [HASH-TYPE] [HASH] [DICTIONARY] [-v]" << endl;
+    std::cout << "Usage: ./md5cracker [HASH-TYPE] [HASH] [DICTIONARY] [-v]" << std::endl;
 }
 
-string customToString(long long val) { 
-    string ret;
+std::string customToString(long long val) {
+    std::string ret;
     static const size_t size = alphabet.size();
-    while (val) { 
+    while (val) {
         ret += alphabet[val % size];
         val /= size;
     }
