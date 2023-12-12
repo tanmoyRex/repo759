@@ -3,7 +3,7 @@
 #include <string>
 
 void showHelper() {
-    std::cout << "Usage: ./md5cracker [HASH-TYPE] [HASH] [DICTIONARY] [-v]" << std::endl;
+    std::cout << "Usage: ./md5cracker1 [HASH-TYPE] [HASH] [DICTIONARY] [-v]" << std::endl;
 }
 
 std::string customToString(long long val) {
