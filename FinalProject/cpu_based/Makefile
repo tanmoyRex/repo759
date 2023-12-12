@@ -2,7 +2,7 @@ CXX = g++
 MPICXX = mpicxx
 CXXFLAGS = -Wall -O3 -std=c++17 -fopenmp
 LDFLAGS = -fopenmp
-TARGETS = md5craker md5craker_mpi md5craker_omp md5craker_hybrid
+TARGETS = md5craker1 md5craker_mpi1 md5craker_omp1 md5craker_hybrid1
 
 all: $(TARGETS)
 
