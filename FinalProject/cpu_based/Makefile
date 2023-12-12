@@ -2,11 +2,11 @@ CXX = g++
 MPICXX = mpicxx
 CXXFLAGS = -Wall -O3 -std=c++17 -fopenmp
 LDFLAGS = -fopenmp
-TARGETS = md5craker1 md5craker_mpi1 md5craker_omp1 md5craker_hybrid1
+TARGETS = md5craker md5craker_mpi1 md5craker_omp1 md5craker_hybrid1
 
 all: $(TARGETS)
 
-md5craker1: main.cpp md5_unroll.cpp util.cpp
+md5craker: main.cpp md5_unroll.cpp util.cpp
 	$(CXX) $^ $(CXXFLAGS) -o $@
 
 md5craker_mpi1: mainMPI.cpp md5_unroll.cpp util.cpp
