@@ -13,7 +13,7 @@ module load nvidia/cuda/11.8.0 gcc/.11.3.0_cuda
 # make clean
 make
 
-HASH_TO_CRACK=e2fc714c4727ee9395f324cd2e7f331f # abcd
+HASH_TO_CRACK= fa246d0262c3925617b0c72bb20eeb1d #9999
 
 echo -e "\n===SERIAL==="
 ./md5craker md5 $HASH_TO_CRACK   # test abcd using openmp
