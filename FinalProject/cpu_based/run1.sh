@@ -16,7 +16,7 @@ make
 HASH_TO_CRACK=e2fc714c4727ee9395f324cd2e7f331f # abcd
 
 echo -e "\n===SERIAL==="
-./md5craker1 md5 $HASH_TO_CRACK   # test abcd using openmp
+./md5craker md5 $HASH_TO_CRACK   # test abcd using openmp
 echo -e "\n===PURE OPENMP==="
 ./md5craker_omp1 md5 $HASH_TO_CRACK   # test abcd using openmp
 echo -e "\n===PURE MPI==="
