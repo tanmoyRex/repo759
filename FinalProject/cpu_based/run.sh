@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#SBATCH -p wacc
+#SBATCH -p instruction
 #SBATCH --nodes=2 --cpus-per-task=20 --ntasks-per-node=1
 #SBATCH -J run
 #SBATCH -o run.out
