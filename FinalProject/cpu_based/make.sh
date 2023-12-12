@@ -1,12 +1,8 @@
-#!/usr/bin/env zsh
-
-#SBATCH --job-name=make_cpu
-#SBATCH --output=make_cpu.out
-#SBATCH --error=make_cpu.err
-#SBATCH --partition=instruction
+#!/usr/bin/env bash
+#SBATCH -p wacc
 #SBATCH --gres=gpu:2 -c 1
-#SBATCH --mem=12G
-#SBATCH --time=00:58:00
+#SBATCH -o make.out
+#SBATCH -e make.err
 # module load cuda
 rm md5_gpu
 make
