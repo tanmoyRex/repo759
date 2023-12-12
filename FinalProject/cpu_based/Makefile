@@ -6,16 +6,16 @@ TARGETS = md5craker1 md5craker_mpi1 md5craker_omp1 md5craker_hybrid1
 
 all: $(TARGETS)
 
-md5craker: main.cpp md5_unroll.cpp util.cpp
+md5craker1: main.cpp md5_unroll.cpp util.cpp
 	$(CXX) $^ $(CXXFLAGS) -o $@
 
-md5craker_mpi: mainMPI.cpp md5_unroll.cpp util.cpp
+md5craker_mpi1: mainMPI.cpp md5_unroll.cpp util.cpp
 	$(MPICXX) $^ $(LDFLAGS) -o $@
 
-md5craker_omp: mainOpenMP.cpp md5_unroll.cpp util.cpp
+md5craker_omp1: mainOpenMP.cpp md5_unroll.cpp util.cpp
 	$(CXX) $^ $(LDFLAGS) -o $@
 
-md5craker_hybrid: mainHybrid.cpp md5_unroll.cpp util.cpp
+md5craker_hybrid1: mainHybrid.cpp md5_unroll.cpp util.cpp
 	$(MPICXX) $^ $(LDFLAGS) -o $@
 
 clean:
