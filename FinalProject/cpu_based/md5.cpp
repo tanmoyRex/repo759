@@ -1,6 +1,3 @@
-Here is a more optimized version of the "md5.cpp" code:
-
-```cpp
 #include "md5.h"
 #include <cstring>
 
