@@ -100,8 +100,6 @@ void MD5::processBlock(const unsigned char block[64]) {
 
 void MD5::pipeline(const unsigned char input[], int length) {
     int i = 0;
-    int one = 1;
-    int zero = 0;
     int idx = (count[0] >> 3) % 64;
 
     count[0] += (length << 3);
