@@ -45,10 +45,11 @@ run_test "MPI + OPENMP" "mpirun -np 2 ./md5craker_hybrid"
 
 module load mpi/openmpi
 module load nvidia/cuda/11.8.0 gcc/.11.3.0_cuda
-# make clean
-make
 
 TARGET_HASH=fa246d0262c3925617b0c72bb20eeb1d #9999
+
+# make clean
+make
 
 echo -e "\n===SERIAL Attack==="
 ./md5craker md5 $TARGET_HASH   
