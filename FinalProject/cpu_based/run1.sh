@@ -15,13 +15,16 @@ make
 
 TARGET_HASH=fa246d0262c3925617b0c72bb20eeb1d #9999
 
+echo -e "\n===Single Threaded Execution==="
+./md5craker md5 $TARGET_HASH   # testing with single threaded version
+echo -e "\n===Multithreaded Execution (OpenMP)==="
+./md5craker_omp md5 $TARGET_HASH   # testing with OpenMP version
+
 run_test() {
     echo -e "\n===$1==="
     $2 md5 $TARGET_HASH
 }
 
-run_test "SERIAL" "./md5craker"
-run_test "PURE OPENMP" "./md5craker_omp"
 run_test "PURE MPI" "mpirun -np 2 ./md5craker_mpi"
 run_test "MPI + OPENMP" "mpirun -np 2 ./md5craker_hybrid"
 
