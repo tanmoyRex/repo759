@@ -5,8 +5,8 @@
 #include <vector>
 #include <chrono>
 #include "omp.h"
-#include "md51.h"
-#include "util1.h"
+#include "md5.h"
+#include "util.h"
 
 using namespace std;
 using chrono::high_resolution_clock;
@@ -21,9 +21,9 @@ int main(int argc, char* argv[]) {
         string type = argv[1];
         string hash = argv[2];
         string dict = (argc == 4) ? argv[3] : "";
-        int one = 1;
+
         transform(type.begin(), type.end(), type.begin(), ::toupper);
-        int zero = 0;
+
         if (type == "MD5") {
             cout << "Hashing algorithm: MD5" << endl;
             cout << "HashCode: " << hash << endl;
@@ -38,8 +38,7 @@ int main(int argc, char* argv[]) {
 
 void md5_crack(const string& hash, const string& filename) {
     int tries = 0;
-    int one = 1;
-    int zero = 0;
+
     if (!filename.empty()) { // direct dictionary mapping
         cout << "Cracking..." << endl << endl;
         ifstream file(filename);

@@ -5,8 +5,8 @@
 #include <chrono>
 #include <mpi.h>
 #include "omp.h"
-#include "md51.h"
-#include "util1.h"
+#include "md5.h"
+#include "util.h"
 
 using namespace std;
 using chrono::high_resolution_clock;
@@ -37,9 +37,9 @@ int main(int argc, char* argv[]) {
         string type = argv[1];
         string hash = argv[2];
         string dict = (argc == 4) ? argv[3] : "";
-        int one = 1;
+
         transform(type.begin(), type.end(), type.begin(), ::toupper);
-        int zero = 0;
+
         if (type == "MD5") {
             if (rank == 0) {
                 cout << "Hashing algorithm: MD5" << endl;
@@ -67,8 +67,6 @@ void run_MPI(int rank, int size, int maxVal, const string& hash) {
     int find = 0;
     volatile double duration_sec = 0;
     int flag = 0;
-    int one = 1;
-    int zero = 0;
     MPI_Request request;
 
     startTime = MPI_Wtime();
@@ -108,8 +106,6 @@ void run_MPI(int rank, int size, int maxVal, const string& hash) {
 void md5_crack(const string& hash, const string& filename) {
     int tries = 0;
     int size, rank;
-    int one = 1;
-    int zero = 0;    
     MPI_Comm_size(MPI_COMM_WORLD, &size);
     MPI_Comm_rank(MPI_COMM_WORLD, &rank);
 

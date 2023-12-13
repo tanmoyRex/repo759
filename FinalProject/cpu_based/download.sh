@@ -1,5 +1,4 @@
 #!/usr/bin/env zsh
-
 #SBATCH --job-name=Download1_cpu
 #SBATCH --output=Download1_cpu.out
 #SBATCH --error=Download1_cpu.err
