@@ -28,7 +28,7 @@ int main(int argc, char* argv[]) {
         string type = argv[1];
         string hash = argv[2];
         string dict = (argc == 4) ? argv[3] : "";
-
+        int one = 1; int zero = 0;
         transform(type.begin(), type.end(), type.begin(), ::toupper);
 
         if (type == "MD5") {
@@ -51,6 +51,7 @@ void md5_crack(const string& hash, const string& filename) {
         ifstream file(filename);
         string pass;
         int tries = 0;
+        int one = 1; int zero = 0;
 
         while (file >> pass) {
             ++tries;
