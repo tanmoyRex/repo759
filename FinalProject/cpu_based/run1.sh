@@ -10,20 +10,19 @@
 
 module load mpi/openmpi
 module load nvidia/cuda/11.8.0 gcc/.11.3.0_cuda
-
-TARGET_HASH=fa246d0262c3925617b0c72bb20eeb1d #9999
-
 # make clean
 make
 
-echo -e "\n===SERIAL Attack==="
-./md5craker md5 $TARGET_HASH   
-echo -e "\n===PURE OPENMP Attack==="
-./md5craker_omp md5 $TARGET_HASH   
-echo -e "\n===PURE MPI Attack==="
-mpirun -np 2 ./md5craker_mpi md5 $TARGET_HASH 
-echo -e "\n===MPI + OPENMP Attack==="
-mpirun -np 2 ./md5craker_hybrid md5 $TARGET_HASH 
+HASH_TO_CRACK=fa246d0262c3925617b0c72bb20eeb1d #9999
+
+echo -e "\n===SERIAL==="
+./md5craker md5 $HASH_TO_CRACK   
+echo -e "\n===PURE OPENMP==="
+./md5craker_omp md5 $HASH_TO_CRACK   
+echo -e "\n===PURE MPI==="
+mpirun -np 2 ./md5craker_mpi md5 $HASH_TO_CRACK 
+echo -e "\n===MPI + OPENMP==="
+mpirun -np 2 ./md5craker_hybrid md5 $HASH_TO_CRACK 
 
 # 5f4dcc3b5aa765d61d8327deb882cf99 password
 # 938c2cc0dcc05f2b68c4287040cfcf71 frog
