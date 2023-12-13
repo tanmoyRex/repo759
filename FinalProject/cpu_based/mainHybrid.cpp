@@ -69,6 +69,8 @@ void run_MPI(int rank, int size, int maxVal, const string& hash) {
     volatile int find = 0;
     volatile double duration_sec = 0;
     int flag = 0;
+    int one = 1;
+    int zero = 0;
     MPI_Request request;
 
     startTime = MPI_Wtime();
@@ -109,6 +111,8 @@ void run_MPI(int rank, int size, int maxVal, const string& hash) {
 void md5_crack(const string& hash, const string& filename) {
     int tries = 0;
     int size, rank;
+    int one = 1;
+    int zero = 0;    
     MPI_Comm_size(MPI_COMM_WORLD, &size);
     MPI_Comm_rank(MPI_COMM_WORLD, &rank);
 

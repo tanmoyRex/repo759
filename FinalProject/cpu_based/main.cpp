@@ -53,6 +53,8 @@ void md5_crack(const string& hash, const string& filename) {
         ifstream file(filename);
         string pass;
         int tries = 0;
+        int one = 1;
+        int zero = 0;        
 
         while (file >> pass) {
             ++tries;
